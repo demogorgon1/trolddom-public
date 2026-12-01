@@ -15,6 +15,7 @@ changelog:
 		{ text: "Strange demonic gateway opened in the frozen north." }		
 		{ text: "New level 10 dungeon: Saltclaw Grotto (with Heroic level 30 version)." }		
 		{ text: "Large in-game maps can now be panned with the mouse." }		
+		{ text: "New adaptive music. Can be disabled in the settings." }		
 	]
 
 	text: "Issues Fixed:"
@@ -30,7 +31,19 @@ changelog:
 		{ text: "Your own minions could be treated as hostile when PVP flagged." }
 		{ text: "Fixed bug where Cheat Death wouldn't be applied." }
 		{ text: "Half-Eye Lanior gives a quest to enter The Lich Tower like intended." }
+		{ text: "Fixed bunch of incorrect ability tool tips." }
 	]
+	
+	text: "Changes:"
+	[
+		{ text: "Shielded by Strength removes spell damage component from Power Shield." }
+		{ text: "Insight can only be triggered by direct damage spells." }
+	]
+
+}
+
+changelog_old:
+{
 
 	#######################################################################################
 	heading: "v1.0.18"
@@ -323,241 +336,236 @@ changelog:
 		{ text: "Divine Shield now scales with healing like intended." }
 		{ text: "Fixed bug where Ferocity, and not Riposte, was shown as a prerequisite for Blade Guard." }
 		{ text: "Fixed minor quest issues." }
-	]
-
-}
-
-changelog_old:
-{
-
-	#######################################################################################
-	heading: "v1.0.9"
-
-	text: "Issues Fixed:"
+	]	
 	
-	list:
-	[
-		{ text: "Damage-over-time effects no longer interrupt eating or opening." }
-		{ text: "Aura effects and floating combat text only shown for visible entities." }
-		{ text: "Fixed server crash." }
-	]
-
-	#######################################################################################
-	heading: "v1.0.8"
-
-	text: "New:"
-	
-	list:
-	[
-		{ text: "Pantheon: Dominion of Strife." }
-		{ text: "The area east of the Devouring Shroud has opened." }
-		{ text: "New item stats: Hit Chance (reduces chance to miss) and Resilience (reduces chance to be hit by critical strike)." }
-	]
-
-	text: "Changes:"
-	
-	list:
-	[
-		{ text: "Stuns, roots, and other incapacitation effects have diminishing returns when used in PVP." }
-		{ text: "You can now tab-target other players and minions if you're all flagged for PVP." }
-		{ text: "Hold ALT to target self when using abilities." }
-		{ text: "It's no longer possible to change equipment while in combat." }
-		{ text: "Opening things will now be interrupted by taking damage." }
-	]
-
-	text: "Issues Fixed:"
-	
-	list:
-	[
-		{ text: "Fixed bug where summoned entities dropped loot and generated XP." }
-		{ text: "Fixed more minor quest issues." }
-	]
-
-	#######################################################################################
-	heading: "v1.0.7"
-
-	text: "Changes:"
-	
-	list:
-	[
-		{ text: "Divine Shield now scales with Healing." }
-		{ text: "Food buffs don't apply until after 5 seconds of eating." }
-		{ text: "Party UI shows up to 4 buffs instead of 3 and also prioritizes more important ones." }
-		{ text: "Sending mail no longer requires a subject." }
-		{ text: "Grenades do more damage." }
-		{ text: "New bags drop from higher level enemies." }
-	]
-
-	text: "Issues Fixed:"
-	
-	list:
-	[
-		{ text: "Vampiric Edge is refreshed rather than reapplied." }
-		{ text: "Fixed another bug that could cause escort NPCs to get stuck." }
-		{ text: "Fixed some minor bugs and UI issues." }
-	]
-
-	#######################################################################################
-	heading: "v1.0.6"
-
-	text: "Changes:"
-	
-	list:
-	[
-		{ text: "Power Shield now scales with Spell Damage." }
-		{ text: "Spirit travel is now slightly faster." }
-		{ text: "Names of deleted characters can now be reused." }
-	]
-
-	text: "Issues Fixed:"
-	
-	list:
-	[
-		{ text: "Eating is now interrupted by damage like intended." }
-		{ text: "Fixed Linux compatibility issue." }
-		{ text: "Fixed some minor bugs and UI issues." }
-		{ text: "Key binds for hidden action bars now work like intended." }
-		{ text: "Fixed bug that prevented bosses from dropping tokens in The Shrouded Lands." }
-	]
-	
-	#######################################################################################
-	heading: "v1.0.5"
-
-	text: "New:"
-
-	list:
-	[
-		{ text: "New alchemy and enchanting recipes available at quartermasters." }
-		{ text: "More level 28 to 30 rare and epic items." }		
-		{ text: "Rock Salt can be mined from ore nodes." }		
-	]
-	
-	text: "Changes:"
-	
-	list:
-	[
-		{ text: "Only nearby party members share looted items and cash." }
-		{ text: "Players will be automatically disconnected after being AFK for more than 10 minutes." }		
-		{ text: "Promoting a new guild leader now needs confirmation." }		
-		{ text: "Guild frame indicates dominant worship pantheon for each member." }		
-	]
-
-	text: "Issues Fixed:"
-	
-	list:
-	[	
-		{ text: "You can now make key binds for all buttons on the first two action bars." }
-		{ text: "Tzun'Kala now drops his key like intended." }
-		{ text: "Fixed bug causing unresponsive escort NPCs." }
-		{ text: "Healing Shield now works when cast on other players like intended." }
-		{ text: "Fixed bug that caused the threat meter to stop working after changing instance." }	
-		{ text: "Hostile AOE now works in player-versus-player combat like intended." }
-		{ text: "Fixed bug where enemies would drop threat when moving." }	
-		{ text: "Fixed a couple more issues with aggro." }	
-		{ text: "Fixed some minor bugs and UI issues." }	
-	]
-
-	#######################################################################################
-	heading: "v1.0.4"
-
-	text: "Changes:"
-	
-	list:
-	[
-		{ text: "Threat bonus from Bash is now 150% instead of 100%." }
-		{ text: "Base damage of Divine Smite and Reckoning are now slightly larger at low levels." }
-		{ text: "Judgement For All deals more damage and generates more threat." }
-		{ text: "Increased bonus threat from Consecrate." }
-		{ text: "New paladin talent: Sanctified Might. Converts strength into spell damage." }
-		{ text: "Threat bonus from Oath of Protection is now 150% instead of 50%." }		
-		{ text: "New guild features: member notes, last online, and sorting." }		
-		{ text: "Items that can start a quest will drop for all eligible party members." }		
-	]
-
-	text: "Issues Fixed:"
-	
-	list:
-	[
-		{ text: "Server stability issues fixed." }	
-		{ text: "Fixed bug that prevented some percentage based buffs not showing in tool tips." }	
-		{ text: "Fixed bug where party members didn't show up on map if too far away." }	
-		{ text: "Banner of Command now works like intended again." }	
-		{ text: "Whirlwind critical strikes can now trigger Ferocity like intended." }	
-	]
-
-	#######################################################################################
-	heading: "v1.0.3"
-
-	text: "Changes:"
-	
-	list:
-	[
-		{ text: "Whispers can be initiated by right-clicking on other players in chat." }
-		{ text: "Added option to automatically close chat prompt after sending." }
-		{ text: "Sound volume sliders." }
-		{ text: "Fishing rods now looks different from other staffs." }
-		{ text: "All higher level bags are now larger." }
-	]
-		
-	text: "Issues Fixed:"
-	
-	list:
-	[
-		{ text: "Various quest typos fixed." }
-		{ text: "Holy and Unholy Condemnation now work like intended." }
-		{ text: "Server and network stability issues fixed." }	
-		{ text: "Fixed bug where movement would continue when key was released." }	
-		{ text: "Raise Dead is now limited to only a single minion like intended." }
-		{ text: "Elemental Shield and Elemental Infusion now affects frost damage like intended." }
-		{ text: "Fixed bug where you could sometimes block attacks without having shield equipped." }
-	]
-	
-	#######################################################################################
-	heading: "v1.0.2"
-
-	text: "Changes:"
-	
-	list:
-	[
-		{ text: "Type /realm or /1 in chat prompt to use global chat. Can be muted in chat frame right-click menu." }
-		{ text: "Ignore list management available through UI or chat commands." }
-		{ text: "Use the <tab> key to cycle through chat channels." }
-		{ text: "Party invites can be sent by right-clicking on other players in chat." }
-	]
-	
-	#######################################################################################
-	heading: "v1.0.1"
-
-	text: "Changes:"
-	
-	list:
-	[
-		{ text: "An oracle has moved into a house near the Trade District in Valoris." }
-		{ text: "The Valoris Quartermaster sells a new trinket for Emblems of Triumph." }
-		{ text: "A horrible monster stalks the central Kareth desert." }
-	]
-
-	text: "Issues Fixed:"
-	
-	list:
-	[
-		{ text: "Trainer UI no longer just an empty screen if there isn't anything to train." }
-		{ text: "Fixed bug that could cause the client to crash." }
-		{ text: "Fishing aura no longer creates events in the combat log." }
-		{ text: "Fixed bug that caused some world bosses to have much less health than intended." }
-	]
-
-	#######################################################################################
-	heading: "v1.0.0"
-	
-	text: "Finally leaving Early Access and entering the next phase of the game!"	
-	text: "\n\n"
 }
 
 ###################################################################################################################################
 # Hidden
 #changelog_old:
 #{
+#	#######################################################################################
+#	heading: "v1.0.9"
+#
+#	text: "Issues Fixed:"
+#	
+#	list:
+#	[
+#		{ text: "Damage-over-time effects no longer interrupt eating or opening." }
+#		{ text: "Aura effects and floating combat text only shown for visible entities." }
+#		{ text: "Fixed server crash." }
+#	]
+#
+#	#######################################################################################
+#	heading: "v1.0.8"
+#
+#	text: "New:"
+#	
+#	list:
+#	[
+#		{ text: "Pantheon: Dominion of Strife." }
+#		{ text: "The area east of the Devouring Shroud has opened." }
+#		{ text: "New item stats: Hit Chance (reduces chance to miss) and Resilience (reduces chance to be hit by critical strike)." }
+#	]
+#
+#	text: "Changes:"
+#	
+#	list:
+#	[
+#		{ text: "Stuns, roots, and other incapacitation effects have diminishing returns when used in PVP." }
+#		{ text: "You can now tab-target other players and minions if you're all flagged for PVP." }
+#		{ text: "Hold ALT to target self when using abilities." }
+#		{ text: "It's no longer possible to change equipment while in combat." }
+#		{ text: "Opening things will now be interrupted by taking damage." }
+#	]
+#
+#	text: "Issues Fixed:"
+#	
+#	list:
+#	[
+#		{ text: "Fixed bug where summoned entities dropped loot and generated XP." }
+#		{ text: "Fixed more minor quest issues." }
+#	]
+#
+#	#######################################################################################
+#	heading: "v1.0.7"
+#
+#	text: "Changes:"
+#	
+#	list:
+#	[
+#		{ text: "Divine Shield now scales with Healing." }
+#		{ text: "Food buffs don't apply until after 5 seconds of eating." }
+#		{ text: "Party UI shows up to 4 buffs instead of 3 and also prioritizes more important ones." }
+#		{ text: "Sending mail no longer requires a subject." }
+#		{ text: "Grenades do more damage." }
+#		{ text: "New bags drop from higher level enemies." }
+#	]
+#
+#	text: "Issues Fixed:"
+#	
+#	list:
+#	[
+#		{ text: "Vampiric Edge is refreshed rather than reapplied." }
+#		{ text: "Fixed another bug that could cause escort NPCs to get stuck." }
+#		{ text: "Fixed some minor bugs and UI issues." }
+#	]
+#
+#	#######################################################################################
+#	heading: "v1.0.6"
+#
+#	text: "Changes:"
+#	
+#	list:
+#	[
+#		{ text: "Power Shield now scales with Spell Damage." }
+#		{ text: "Spirit travel is now slightly faster." }
+#		{ text: "Names of deleted characters can now be reused." }
+#	]
+#
+#	text: "Issues Fixed:"
+#	
+#	list:
+#	[
+#		{ text: "Eating is now interrupted by damage like intended." }
+#		{ text: "Fixed Linux compatibility issue." }
+#		{ text: "Fixed some minor bugs and UI issues." }
+#		{ text: "Key binds for hidden action bars now work like intended." }
+#		{ text: "Fixed bug that prevented bosses from dropping tokens in The Shrouded Lands." }
+#	]
+#	
+#	#######################################################################################
+#	heading: "v1.0.5"
+#
+#	text: "New:"
+#
+#	list:
+#	[
+#		{ text: "New alchemy and enchanting recipes available at quartermasters." }
+#		{ text: "More level 28 to 30 rare and epic items." }		
+#		{ text: "Rock Salt can be mined from ore nodes." }		
+#	]
+#	
+#	text: "Changes:"
+#	
+#	list:
+#	[
+#		{ text: "Only nearby party members share looted items and cash." }
+#		{ text: "Players will be automatically disconnected after being AFK for more than 10 minutes." }		
+#		{ text: "Promoting a new guild leader now needs confirmation." }		
+#		{ text: "Guild frame indicates dominant worship pantheon for each member." }		
+#	]
+#
+#	text: "Issues Fixed:"
+#	
+#	list:
+#	[	
+#		{ text: "You can now make key binds for all buttons on the first two action bars." }
+#		{ text: "Tzun'Kala now drops his key like intended." }
+#		{ text: "Fixed bug causing unresponsive escort NPCs." }
+#		{ text: "Healing Shield now works when cast on other players like intended." }
+#		{ text: "Fixed bug that caused the threat meter to stop working after changing instance." }	
+#		{ text: "Hostile AOE now works in player-versus-player combat like intended." }
+#		{ text: "Fixed bug where enemies would drop threat when moving." }	
+#		{ text: "Fixed a couple more issues with aggro." }	
+#		{ text: "Fixed some minor bugs and UI issues." }	
+#	]
+#
+#	#######################################################################################
+#	heading: "v1.0.4"
+#
+#	text: "Changes:"
+#	
+#	list:
+#	[
+#		{ text: "Threat bonus from Bash is now 150% instead of 100%." }
+#		{ text: "Base damage of Divine Smite and Reckoning are now slightly larger at low levels." }
+#		{ text: "Judgement For All deals more damage and generates more threat." }
+#		{ text: "Increased bonus threat from Consecrate." }
+#		{ text: "New paladin talent: Sanctified Might. Converts strength into spell damage." }
+#		{ text: "Threat bonus from Oath of Protection is now 150% instead of 50%." }		
+#		{ text: "New guild features: member notes, last online, and sorting." }		
+#		{ text: "Items that can start a quest will drop for all eligible party members." }		
+#	]
+#
+#	text: "Issues Fixed:"
+#	
+#	list:
+#	[
+#		{ text: "Server stability issues fixed." }	
+#		{ text: "Fixed bug that prevented some percentage based buffs not showing in tool tips." }	
+#		{ text: "Fixed bug where party members didn't show up on map if too far away." }	
+#		{ text: "Banner of Command now works like intended again." }	
+#		{ text: "Whirlwind critical strikes can now trigger Ferocity like intended." }	
+#	]
+#
+#	#######################################################################################
+#	heading: "v1.0.3"
+#
+#	text: "Changes:"
+#	
+#	list:
+#	[
+#		{ text: "Whispers can be initiated by right-clicking on other players in chat." }
+#		{ text: "Added option to automatically close chat prompt after sending." }
+#		{ text: "Sound volume sliders." }
+#		{ text: "Fishing rods now looks different from other staffs." }
+#		{ text: "All higher level bags are now larger." }
+#	]
+#		
+#	text: "Issues Fixed:"
+#	
+#	list:
+#	[
+#		{ text: "Various quest typos fixed." }
+#		{ text: "Holy and Unholy Condemnation now work like intended." }
+#		{ text: "Server and network stability issues fixed." }	
+#		{ text: "Fixed bug where movement would continue when key was released." }	
+#		{ text: "Raise Dead is now limited to only a single minion like intended." }
+#		{ text: "Elemental Shield and Elemental Infusion now affects frost damage like intended." }
+#		{ text: "Fixed bug where you could sometimes block attacks without having shield equipped." }
+#	]
+#	
+#	#######################################################################################
+#	heading: "v1.0.2"
+#
+#	text: "Changes:"
+#	
+#	list:
+#	[
+#		{ text: "Type /realm or /1 in chat prompt to use global chat. Can be muted in chat frame right-click menu." }
+#		{ text: "Ignore list management available through UI or chat commands." }
+#		{ text: "Use the <tab> key to cycle through chat channels." }
+#		{ text: "Party invites can be sent by right-clicking on other players in chat." }
+#	]
+#	
+#	#######################################################################################
+#	heading: "v1.0.1"
+#
+#	text: "Changes:"
+#	
+#	list:
+#	[
+#		{ text: "An oracle has moved into a house near the Trade District in Valoris." }
+#		{ text: "The Valoris Quartermaster sells a new trinket for Emblems of Triumph." }
+#		{ text: "A horrible monster stalks the central Kareth desert." }
+#	]
+#
+#	text: "Issues Fixed:"
+#	
+#	list:
+#	[
+#		{ text: "Trainer UI no longer just an empty screen if there isn't anything to train." }
+#		{ text: "Fixed bug that could cause the client to crash." }
+#		{ text: "Fishing aura no longer creates events in the combat log." }
+#		{ text: "Fixed bug that caused some world bosses to have much less health than intended." }
+#	]
+#
+#	#######################################################################################
+#	heading: "v1.0.0"
+#	
+#	text: "Finally leaving Early Access and entering the next phase of the game!"	
+#	text: "\n\n"
 #
 #	#######################################################################################
 #	heading: "v0.5.5"
@@ -1444,3 +1452,4 @@ changelog_old:
 #
 #	text: "Please report any bugs or other issues you encounter using the Bugs and Feedback tool accessible inside the game."
 #}
+
