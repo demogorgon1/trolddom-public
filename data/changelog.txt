@@ -16,6 +16,8 @@ changelog:
 		{ text: "New level 10 dungeon: Saltclaw Grotto (with Heroic level 30 version)." }		
 		{ text: "Large in-game maps can now be panned with the mouse." }		
 		{ text: "New adaptive music. Can be disabled in the settings." }		
+		{ text: "Dynamic lighting. Can also be disabled in the settings." }		
+		{ text: "Aetheris Isle has grown a bit." }		
 	]
 
 	text: "Issues Fixed:"
