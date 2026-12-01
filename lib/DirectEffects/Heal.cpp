@@ -174,7 +174,10 @@ namespace tpublic::DirectEffects
 			}
 		}
 
-		return { result };
+		Result t;
+		t.m_updatedEventId = result;
+		t.m_combatEventEffectFlags = m_direct ? CombatEventEffect::FLAG_DIRECT_HEAL : CombatEventEffect::FLAG_HEAL_OVER_TIME;
+		return t;
 	}
 
 	bool			

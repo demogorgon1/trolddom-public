@@ -57,6 +57,16 @@ namespace tpublic::AuraEffects
 				{
 					m_combatEventAbilityRejectMask = Data::Ability::GetFlags(aChild, NULL);
 				}
+				else if (aChild->m_name == "combat_event_effects")
+				{
+					aChild->GetArray()->ForEachChild([&](
+						const SourceNode* aItem)
+					{
+						uint8_t flag = CombatEventEffect::StringToFlag(aItem->GetIdentifier());
+						TP_VERIFY(flag != 0, aItem->m_debugInfo, "'%s' is not a valid combat event effect.", aItem->GetIdentifier());
+						m_combatEventEffectMask |= flag;
+					});
+				}
 				else if (aChild->m_name == "probability")
 				{
 					m_probability = aChild->GetUInt32();
@@ -92,6 +102,7 @@ namespace tpublic::AuraEffects
 		aStream->WriteUInt(m_probability);
 		aStream->WriteBool(m_abilityRetainSource);
 		aStream->WriteBool(m_abilityAuraSource);
+		aStream->WritePOD(m_combatEventEffectMask);
 	}
 
 	bool
@@ -119,6 +130,8 @@ namespace tpublic::AuraEffects
 			return false;
 		if (!aStream->ReadBool(m_abilityAuraSource))
 			return false;
+		if (!aStream->ReadPOD(m_combatEventEffectMask))
+			return false;
 		return true;
 	}
 
@@ -136,6 +149,7 @@ namespace tpublic::AuraEffects
 		t->m_probability = m_probability;
 		t->m_abilityRetainSource = m_abilityRetainSource;
 		t->m_abilityAuraSource = m_abilityAuraSource;
+		t->m_combatEventEffectMask = m_combatEventEffectMask;
 		return t;
 	}
 
@@ -145,6 +159,7 @@ namespace tpublic::AuraEffects
 		uint32_t						/*aAuraId*/,
 		CombatEventType					aType,
 		CombatEvent::Id					aCombatEventId,
+		uint8_t							aCombatEventEffectFlags,
 		uint32_t						aAbilityId,
 		const EntityInstance*			aAuraSourceEntityInstance,
 		const EntityInstance*			aSourceEntityInstance,
@@ -168,6 +183,10 @@ namespace tpublic::AuraEffects
 					}
 				}
 			}
+
+			// Only events caused by these kinds of effects, e.g. direct damage but not damage over time or heals
+			if(shouldTrigger && m_combatEventEffectMask != 0 && (aCombatEventEffectFlags & m_combatEventEffectMask) == 0)
+				shouldTrigger = false;
 
 			if(shouldTrigger && (m_combatEventAbilityMask != 0 || m_combatEventAbilityRejectMask != 0))
 			{

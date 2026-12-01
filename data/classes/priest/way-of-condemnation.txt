@@ -583,27 +583,27 @@ talent priest_improved_condemnation:
 
 ability_modifier improved_condemnation_1:
 {	
-	description: "Increases critical strike chance of Condemnation by 6%."	
+	description: "Increases critical strike chance of Condemnation by 10%."	
 }
 
 ability_modifier improved_condemnation_2:
 {	
-	description: "Increases critical strike chance of Condemnation by 12%."	
+	description: "Increases critical strike chance of Condemnation by 20%."	
 }
 
 ability_modifier improved_condemnation_3:
 {	
-	description: "Increases critical strike chance of Condemnation by 18%."	
+	description: "Increases critical strike chance of Condemnation by 30%."	
 }
 
 ability_modifier improved_condemnation_4:
 {	
-	description: "Increases critical strike chance of Condemnation by 24%."	
+	description: "Increases critical strike chance of Condemnation by 40%."	
 }
 
 ability_modifier improved_condemnation_5:
 {	
-	description: "Increases critical strike chance of Condemnation by 30%."	
+	description: "Increases critical strike chance of Condemnation by 50%."	
 }
 
 ###############################################################################

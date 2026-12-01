@@ -75,6 +75,7 @@ namespace tpublic
 							uint32_t					aAuraId,
 							CombatEventType				aType,
 							CombatEvent::Id				aCombatEventId,
+							uint8_t						aCombatEventEffectFlags,
 							uint32_t					aAbilityId,
 							const EntityInstance*		aAuraSourceEntityInstance,
 							const EntityInstance*		aSourceEntityInstance,

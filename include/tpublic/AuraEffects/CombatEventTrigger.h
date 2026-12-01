@@ -54,6 +54,7 @@ namespace tpublic
 									uint32_t						aAuraId,
 									CombatEventType					aType,
 									CombatEvent::Id					aCombatEventId,
+									uint8_t							aCombatEventEffectFlags,
 									uint32_t						aAbilityId,
 									const EntityInstance*			aAuraSourceEntityInstance,
 									const EntityInstance*			aSourceEntityInstance,
@@ -66,6 +67,7 @@ namespace tpublic
 			std::vector<CombatEvent::Id>	m_combatEventIds;
 			uint32_t						m_combatEventAbilityMask = 0;
 			uint32_t						m_combatEventAbilityRejectMask = 0;
+			uint8_t							m_combatEventEffectMask = 0;	// CombatEventEffect::Flag, 0 means any
 			SecondaryAbility				m_ability;
 			bool							m_abilityRetainSource = false;
 			bool							m_abilityAuraSource = false;

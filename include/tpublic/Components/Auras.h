@@ -204,6 +204,7 @@ namespace tpublic
 								const EntityInstance*						aTarget,
 								AuraEffectBase::CombatEventType				aType,
 								CombatEvent::Id								aCombatEventId,
+								uint8_t										aCombatEventEffectFlags,
 								uint32_t									aAbilityId,
 								std::mt19937*								aRandom,
 								IEventQueue*								aEventQueue,

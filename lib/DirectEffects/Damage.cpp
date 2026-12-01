@@ -365,7 +365,10 @@ namespace tpublic::DirectEffects
 			aEventQueue->EventQueueThreat(aSourceEntityInstance, aTarget->GetEntityInstanceId(), threat, aTick, aAbilityId);
 		}
 
-		return { result };
+		Result t;
+		t.m_updatedEventId = result;
+		t.m_combatEventEffectFlags = m_direct ? CombatEventEffect::FLAG_DIRECT_DAMAGE : CombatEventEffect::FLAG_DAMAGE_OVER_TIME;
+		return t;
 	}
 
 	bool			

@@ -519,10 +519,11 @@ aura arcane_insight:
 {
 	flags: [ persist_in_death ]
 	type: hidden
-	description: "Your next spell cast after a critical is instant."
+	description: "Your next spell cast after a critical strike with direct damage is instant."
 	aura_effect combat_event_trigger: 
 	{ 
 		combat_event<source>: critical
+		combat_event_effects: [ direct_damage ]
 		ability<self>: sorcerer_arcane_insight_trigger
 	}
 }

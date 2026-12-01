@@ -76,4 +76,34 @@ namespace tpublic
 
 	}
 
+	namespace CombatEventEffect
+	{
+
+		// The kinds of direct effects that caused a combat event (one event can be caused by several)
+		enum Flag : uint8_t
+		{
+			FLAG_DIRECT_DAMAGE		= 0x01,
+			FLAG_DAMAGE_OVER_TIME	= 0x02,		// Damage effects with "direct: false"
+			FLAG_DIRECT_HEAL		= 0x04,
+			FLAG_HEAL_OVER_TIME		= 0x08		// Heal effects with "direct: false"
+		};
+
+		constexpr uint8_t
+		StringToFlag(
+			const char*	aString)
+		{
+			std::string_view t(aString);
+			if (t == "direct_damage")
+				return FLAG_DIRECT_DAMAGE;
+			if (t == "damage_over_time")
+				return FLAG_DAMAGE_OVER_TIME;
+			if (t == "direct_heal")
+				return FLAG_DIRECT_HEAL;
+			if (t == "heal_over_time")
+				return FLAG_HEAL_OVER_TIME;
+			return 0;
+		}
+
+	}
+
 }

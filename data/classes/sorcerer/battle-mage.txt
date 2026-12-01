@@ -219,6 +219,16 @@ aura overpower:
 	stat_modifiers: { strength: { add_percent: 100 } }
 }
 
+aura overpower_restrained:
+{
+	string: "Overpower"
+	type: buff
+	icon: icon_agility
+	duration: 200
+	flags: [ unique ]
+	stat_modifiers: { strength: { add_percent: 50 } }
+}
+
 ability overpower:
 {
 	string: "Overpower"
@@ -233,7 +243,14 @@ ability overpower:
 		
 	direct_effect apply_aura:
 	{
+		requirement self<must_not_have_aura>: paladin_runeknight_runic_restraint
 		aura: overpower
+	}
+
+	direct_effect apply_aura:
+	{
+		requirement self<must_have_aura>: paladin_runeknight_runic_restraint
+		aura: overpower_restrained
 	}
 }
 
@@ -395,7 +412,7 @@ talent sorcerer_battle_mage_shielded_by_strength:
 
 ability_modifier shielded_by_strength:
 {
-	description: "Strength increases damage absorbed by Power Shield."
+	description: "Damage absorbed by Power Shield is based on your Strength instead of your spell damage."
 }
 
 ###############################################################################
@@ -557,7 +574,7 @@ ability_modifier improved_power_shield_5:
 	duration: 300
 	flags: [ unique charged magic ]	
 	icon: icon_mage_shield
-	charges: { expression: a_mul_x_plus_b_mul_y_plus_c a: 1.04 x: spell_damage b: 1.04 y: strength c: [ [ 1 28 ] [ 30 193 ] ] }		
+	charges: { expression: a_mul_x_plus_b a: 1.04 x: strength b: [ [ 1 28 ] [ 30 193 ] ] }		
 	particle_system: power_shield
 	aura_effect absorb: { }	
 	<exists _multiplier> aura_effect damage_input_modifier:
@@ -715,7 +732,7 @@ ability power_shield:
 }
 
 aura power_shield: !POWER_SHIELD{ _multiplier: 1.0 }
-aura power_shield_strength: !POWER_SHIELD{ _multiplier: 1.0 }
+aura power_shield_strength: !POWER_SHIELD_STRENGTH{ _multiplier: 1.0 }
 
 particle_system power_shield:
 {

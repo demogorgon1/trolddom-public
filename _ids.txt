@@ -24237,6 +24237,7 @@ ability __maps_open_world_farmer_brennick_cow_start_escort 37240
 ability __maps_open_world_farmer_brennick_cow_ambush_1 37241
 ability __maps_open_world_farmer_brennick_cow_ambush_2 37242
 ability __maps_open_world_farmer_brennick_cow_ambush_3 37243
+ability jul_hat_rare_3 37244
 class fighter 1
 class priest 2
 class sorcerer 3
@@ -34490,6 +34491,17 @@ sprite __unnamed_919__ 6499
 sprite __unnamed_920__ 6500
 sprite cow_dead 6501
 sprite cow 6502
+sprite icon_infernal_ash 6503
+sprite icon_demon_ichor 6504
+sprite icon_chain 6505
+sprite icon_rope 6506
+sprite icon_jul_hat_black 6507
+sprite effect_jul_hat_black 6508
+sprite __unnamed_922__ 6509
+sprite __unnamed_924__ 6510
+sprite __unnamed_921__ 6511
+sprite __unnamed_923__ 6512
+sprite __unnamed_925__ 6513
 faction monsters 1
 faction wildlife 2
 faction npcs 3
@@ -70709,6 +70721,7 @@ item __maps_open_world_wolf_pelt 63510
 item __maps_open_world_farmer_brennick_1_a 63511
 item __maps_open_world_farmer_brennick_1_b 63512
 item __maps_open_world_farmer_brennick_1_c 63513
+item jul_hat_rare_3 63514
 aura knock 1
 aura dont_touch_me_bro 2
 aura immortality 3
@@ -73474,6 +73487,10 @@ aura _ability___professions_fishing_shiv_of_the_deep_bleed_direct_effect_apply_a
 aura __professions_fishing_eye_of_the_abyssal_maw 4827
 aura __professions_fishing_rope_of_the_drowned 4828
 aura _ability___professions_fishing_rope_of_the_drowned_direct_effect_apply_aura_aura 4829
+aura jul_hat_rare_3 4830
+aura _ability_jul_hat_rare_3_direct_effect_apply_aura_aura 4831
+aura paladin_runeknight_runic_restraint 4832
+aura overpower_restrained 4833
 map_portal __maps_dungeon_1_exit 9
 map_portal __maps_dungeon_2_exit 10
 map_portal __maps_open_world_dungeon_1_entrance 11
@@ -73931,6 +73948,7 @@ loot_table __professions_fishing_monster_slime 510
 loot_table __professions_fishing_monster_crab 511
 loot_table __maps_thalvaron_n_gateway_sentinel 513
 loot_table __maps_open_world_wolf_with_pelt 514
+loot_table _aura_jul_hat_rare_3_loot_table 515
 loot_group world_drops_junk 8
 loot_group world_drops_uncommon 9
 loot_group world_drops_consumable 10
@@ -74350,6 +74368,7 @@ loot_group fishing_polished_stone 459
 loot_group fish_river 460
 loot_group fish_ocean 461
 loot_group __maps_open_world_sheriff_wellington_4_pelt 462
+loot_group jul_hat_rare_3 463
 map_trigger __maps_dungeon_1_ignorg_killed 3
 map_trigger __maps_dungeon_1_biznorg_killed 4
 map_trigger __maps_dungeon_1_zarvok_killed 5
@@ -76606,6 +76625,7 @@ achievement witch_hybrid_priest_dragon_level_30 206
 achievement witch_hybrid_fighter_subtlety_level_30 207
 achievement witch_hybrid_sorcerer_arcane_level_30 208
 achievement fish_all_kinds 209
+achievement jul_black_hat 210
 achievement_category general 2
 achievement_category __maps_open_world_open_world 3
 achievement_category __maps_dungeon_1_dungeon_1 4

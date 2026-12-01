@@ -108,7 +108,14 @@ class paladin:
 
 		priest_condemnation: { string: "Zealot" required_achievement: priest_level_10 level_progression: [ { level: 30 achievement: paladin_hybrid_priest_condemnation_level_30 } ] }
 		sorcerer_elemental:  { string: "Stormcaller" required_achievement: sorcerer_level_10 level_progression: [ { level: 30 achievement: paladin_hybrid_sorcerer_elemental_level_30 } ] }
-		sorcerer_battle_mage: { string: "Runeknight" required_achievement: sorcerer_level_10 level_progression: [ { level: 30 achievement: paladin_hybrid_sorcerer_battle_mage_level_30 } ] }
+		sorcerer_battle_mage:
+		{
+			string: "Runeknight"
+			required_achievement: sorcerer_level_10
+			level_progression: [ { level: 30 achievement: paladin_hybrid_sorcerer_battle_mage_level_30 } ]
+			passive_aura paladin_runeknight_runic_restraint: { }
+		}
+
 		witch_malice: { string: "Oathbreaker" required_achievement: witch_level_10 level_progression: [ { level: 30 achievement: paladin_hybrid_witch_malice_level_30 } ] }
 	}
 
@@ -353,6 +360,16 @@ aura paladin_templar_holy_strike:
 		type_mask: [ all ]
 		apply_to_abilities: [ strike ]
 	}
+}
+
+aura paladin_runeknight_runic_restraint:
+{
+	string: "Runic Restraint"
+	description: "Overpower increases your Strength by 50% instead of 100%."
+	icon: icon_agility
+	type: hidden
+	flags: [ persist_in_death ]
+	hybrid_passive: true
 }
 
 ###############################################################################
