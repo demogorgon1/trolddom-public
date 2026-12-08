@@ -370,6 +370,12 @@ aura paladin_runeknight_runic_restraint:
 	type: hidden
 	flags: [ persist_in_death ]
 	hybrid_passive: true
+	ability_modifiers: [ runic_restraint ]
+}
+
+ability_modifier runic_restraint:
+{
+	description: "Overpower increases your Strength by 50% instead of 100%."
 }
 
 ###############################################################################

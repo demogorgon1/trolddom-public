@@ -37,6 +37,8 @@ changelog:
 	]
 	
 	text: "Changes:"
+	
+	list:
 	[
 		{ text: "Shielded by Strength removes spell damage component from Power Shield." }
 		{ text: "Insight can only be triggered by direct damage spells." }

@@ -2,6 +2,7 @@
 
 #include <lodepng/lodepng.h>
 
+#include <tpublic/DirectEffects/ApplyAura.h>
 #include <tpublic/DirectEffects/Damage.h>
 #include <tpublic/DirectEffects/Heal.h>
 
@@ -181,7 +182,8 @@ namespace tpublic
 		}
 
 		// What the game's $damage$ and $heal$ add up in ability tooltips: one entry per damage or heal direct effect, with
-		// the conditions the tooltip checks (ability modifiers the player must or must not have, other requirements)
+		// the conditions the tooltip checks (ability modifiers the player must or must not have, other requirements).
+		// Also the stat modifiers of applied auras, for $aura:<stat>$ (the first active entry with the stat is used).
 		std::string
 		_AbilityFormulasJSON(
 			const Manifest*					aManifest,
@@ -190,6 +192,7 @@ namespace tpublic
 		{
 			std::string damage;
 			std::string heal;
+			std::string auras;
 
 			const Data::Ability* ability = aManifest->GetById<Data::Ability>(aAbilityId);
 			for(const std::unique_ptr<Data::Ability::DirectEffectEntry>& directEffect : ability->m_directEffects)
@@ -240,9 +243,29 @@ namespace tpublic
 
 					heal += (heal.empty() ? "" : ",") + entry;
 				}
+				else if(const DirectEffects::ApplyAura* applyAuraEffect = dynamic_cast<const DirectEffects::ApplyAura*>(base))
+				{
+					for(uint32_t auraId : applyAuraEffect->m_auraIds)
+					{
+						const Data::Aura* aura = aManifest->GetById<Data::Aura>(auraId);
+						if(!aura->m_statModifiers)
+							continue;
+
+						std::string stats;
+						for(uint32_t i = 1; i < (uint32_t)Stat::NUM_IDS; i++)
+						{
+							const std::optional<Modifier>& modifier = aura->m_statModifiers->m_modifiers[i];
+							if(modifier.has_value())
+								stats += (stats.empty() ? "" : ",") + _JSONString(Stat::GetInfo((Stat::Id)i)->m_name) + ":{\"add\":" + _FloatJSON(modifier->m_add) + ",\"add_percent\":" + _FloatJSON(modifier->m_addPercent) + "}";
+						}
+
+						if(!stats.empty())
+							auras += (auras.empty() ? "" : ",") + std::string("{\"stats\":{") + stats + "}" + conditions + "}";
+					}
+				}
 			}
 
-			return "{\"damage\":[" + damage + "],\"heal\":[" + heal + "]}";
+			return "{\"damage\":[" + damage + "],\"heal\":[" + heal + "],\"auras\":[" + auras + "]}";
 		}
 
 		// Same text as the game's talent tooltip for a rank, and whether it's passive
@@ -430,8 +453,8 @@ namespace tpublic
 						for(size_t l = 0; l < passiveAuras.size(); l++)
 						{
 							const Data::Aura* aura = m_manifest->GetById<Data::Aura>(passiveAuras[l].first);
-							file.PrintF("%s{\"name\":%s,\"string\":%s,\"description\":%s,\"icon\":%zu}", l > 0 ? "," : "", _JSONString(aura->m_name).c_str(),
-								_JSONString(aura->m_string).c_str(), _JSONString(aura->m_description).c_str(), passiveAuras[l].second->m_index);
+							file.PrintF("%s{\"name\":%s,\"string\":%s,\"description\":%s,\"icon\":%zu,\"ability_modifiers\":%s}", l > 0 ? "," : "", _JSONString(aura->m_name).c_str(),
+								_JSONString(aura->m_string).c_str(), _JSONString(aura->m_description).c_str(), passiveAuras[l].second->m_index, _AbilityModifierNamesJSON(m_manifest, aura->m_abilityModifierIds).c_str());
 						}
 						file.PrintF("]");
 					}

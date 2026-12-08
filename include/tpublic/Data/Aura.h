@@ -283,6 +283,7 @@ namespace tpublic
 			Verify() const
 			{
 				VerifyBase();
+				TP_VERIFY(m_abilityModifierIds.empty() || m_hybridPassive, m_debugInfo, "'%s' has ability modifiers, which only hybrid passive auras support.", m_name.c_str());
 			}
 
 			// Base implementation
@@ -355,6 +356,8 @@ namespace tpublic
 							m_lootTableId = aChild->GetId(DataType::ID_LOOT_TABLE);
 						else if (aChild->m_name == "hybrid_passive")
 							m_hybridPassive = aChild->GetBool();
+						else if (aChild->m_name == "ability_modifiers")
+							aChild->GetIdArray(DataType::ID_ABILITY_MODIFIER, m_abilityModifierIds);
 						else
 							TP_VERIFY(false, aChild->m_debugInfo, "'%s' is not a valid member.", aChild->m_name.c_str());
 					}
@@ -394,6 +397,7 @@ namespace tpublic
 				aStream->WriteUInt(m_lootTableId);
 				aStream->WriteObjects(m_armorModifiers);
 				aStream->WriteBool(m_hybridPassive);
+				aStream->WriteUInts(m_abilityModifierIds);
 			}
 			 
 			bool
@@ -539,6 +543,12 @@ namespace tpublic
 						return false;
 				}
 
+				if (!aStream->IsEnd())
+				{
+					if (!aStream->ReadUInts(m_abilityModifierIds))
+						return false;
+				}
+
 				return true;
 			}
 
@@ -578,6 +588,7 @@ namespace tpublic
 			uint32_t										m_headEffectSpriteId = 0;
 			uint32_t										m_lootTableId = 0;
 			bool											m_hybridPassive = false;	// Granted by hybrid talent trees (Data::Class::HybridTalentTree), removed from characters that no longer qualify
+		std::vector<uint32_t>							m_abilityModifierIds;		// Only for hybrid passive auras: ability modifiers active while the aura is granted
 		};
 
 	}

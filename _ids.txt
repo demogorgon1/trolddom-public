@@ -78013,6 +78013,7 @@ ability_modifier priest_healing_swift_resurrection_1 146
 ability_modifier priest_healing_swift_resurrection_2 147
 ability_modifier witch_demonology_swift_summoning_1 148
 ability_modifier witch_demonology_swift_summoning_2 149
+ability_modifier runic_restraint 150
 encounter __maps_dungeon_1_umbracoth 1
 encounter __maps_dungeon_1_ignorg 2
 encounter __maps_dungeon_1_biznorg 3

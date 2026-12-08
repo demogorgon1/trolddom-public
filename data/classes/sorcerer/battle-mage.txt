@@ -232,7 +232,7 @@ aura overpower_restrained:
 ability overpower:
 {
 	string: "Overpower"
-	description: "Increases your Strength by 100% for 20 seconds."
+	description: "Increases your Strength by $aura:strength$ for 20 seconds."
 	range: 1	
 	cooldowns: [ overpower ]
 	flags: [ target_self ]
@@ -243,13 +243,13 @@ ability overpower:
 		
 	direct_effect apply_aura:
 	{
-		requirement self<must_not_have_aura>: paladin_runeknight_runic_restraint
+		must_not_have_ability_modifiers: [ runic_restraint ]
 		aura: overpower
 	}
 
 	direct_effect apply_aura:
 	{
-		requirement self<must_have_aura>: paladin_runeknight_runic_restraint
+		must_have_ability_modifier: runic_restraint
 		aura: overpower_restrained
 	}
 }
