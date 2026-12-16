@@ -15,6 +15,8 @@ namespace tpublic
 		static const uint32_t FORMAT_VERSION = 2;
 
 		static const size_t MAX_ATTACHED_ITEMS = 8;
+		static const size_t MAX_SUBJECT_LENGTH = 256;
+		static const size_t MAX_BODY_LENGTH = 2048;
 
 		enum Flag : uint8_t
 		{
