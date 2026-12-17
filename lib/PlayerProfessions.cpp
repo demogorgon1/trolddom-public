@@ -93,7 +93,8 @@ namespace tpublic
 		{
 			if (t.m_professionId == aProfessionId)
 			{
-				t.m_abilityIds.push_back(aAbilityId);
+				if(!t.HasAbility(aAbilityId))
+					t.m_abilityIds.push_back(aAbilityId);
 				return;
 			}
 		}
@@ -139,12 +140,14 @@ namespace tpublic
 	PlayerProfessions::OnLoadedFromPersistence(
 		const Manifest*				aManifest)
 	{
-		// Remove invalid abilities (recipes that no longer exists)
+		// Remove invalid abilities (recipes that no longer exists) and duplicates (abilities could be learned more than once)
 		for (Entry& entry : m_entries)
 		{
+			std::unordered_set<uint32_t> seen;
 			for(uint32_t i = 0; i < entry.m_abilityIds.size(); i++)
 			{
-				if(aManifest->TryGetById<tpublic::Data::Ability>(entry.m_abilityIds[i]) == NULL)
+				uint32_t abilityId = entry.m_abilityIds[i];
+				if(aManifest->TryGetById<tpublic::Data::Ability>(abilityId) == NULL || !seen.insert(abilityId).second)
 				{
 					entry.m_abilityIds.erase(entry.m_abilityIds.begin() + i);
 					i--;
