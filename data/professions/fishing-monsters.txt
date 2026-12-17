@@ -45,6 +45,7 @@ entity fishing_monster_splash:
 	components:
 	{
 		position: { }
+		owner: { }
 		environment:
 		{
 			duration: 20
