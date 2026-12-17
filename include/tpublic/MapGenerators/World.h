@@ -1,6 +1,10 @@
 #pragma once
 
 #include "../Data/Entity.h"
+#include "../Data/MapSegment.h"
+#include "../Data/Terrain.h"
+
+#include "../Hash.h"
 
 #include "../MapData.h"
 #include "../MapGeneratorBase.h"
@@ -254,6 +258,20 @@ namespace tpublic::MapGenerators
 				PLACEMENT_IN_PLAYER_SPAWN_DISTANCE_RANGE_PERCENTAGE,
 			};
 
+			static Placement
+			SourceToPlacement(
+				const SourceNode*						aSource)
+			{
+				if(aSource->IsIdentifier("far_away_from_player_spawns"))
+					return PLACEMENT_FAR_AWAY_FROM_PLAYER_SPAWNS;
+				if(aSource->IsIdentifier("in_player_spawn_distance_range"))
+					return PLACEMENT_IN_PLAYER_SPAWN_DISTANCE_RANGE;
+				if(aSource->IsIdentifier("in_player_spawn_distance_range_percentage"))
+					return PLACEMENT_IN_PLAYER_SPAWN_DISTANCE_RANGE_PERCENTAGE;
+				TP_VERIFY(false, aSource->m_debugInfo, "Not a valid placement.");
+				return INVALID_PLACEMENT;
+			}
+
 			SpecialEntity()
 			{
 
@@ -273,12 +291,8 @@ namespace tpublic::MapGenerators
 							TP_VERIFY(false, aChild->m_annotation->m_debugInfo, "Invalid annotation.");
 					}
 
-					if(aChild->m_name == "placement" && aChild->IsIdentifier("far_away_from_player_spawns"))
-						m_placement = PLACEMENT_FAR_AWAY_FROM_PLAYER_SPAWNS;
-					else if (aChild->m_name == "placement" && aChild->IsIdentifier("in_player_spawn_distance_range"))
-						m_placement = PLACEMENT_IN_PLAYER_SPAWN_DISTANCE_RANGE;
-					else if (aChild->m_name == "placement" && aChild->IsIdentifier("in_player_spawn_distance_range_percentage"))
-						m_placement = PLACEMENT_IN_PLAYER_SPAWN_DISTANCE_RANGE_PERCENTAGE;
+					if(aChild->m_name == "placement")
+						m_placement = SourceToPlacement(aChild);
 					else if(aChild->m_name == "entity_spawn")
 						aChild->GetIdArray(DataType::ID_MAP_ENTITY_SPAWN, m_mapEntitySpawns);
 					else
@@ -314,6 +328,356 @@ namespace tpublic::MapGenerators
 			std::optional<UIntRange>				m_range;
 		};
 
+		struct Structures
+		{
+			struct AnchorSpawn
+			{
+				AnchorSpawn()
+				{
+
+				}
+
+				AnchorSpawn(
+					const SourceNode*					aSource)
+					: m_anchor(aSource->m_name)
+				{
+					// An empty list means nothing is spawned, even if the anchor has a default
+					aSource->GetIdArray(DataType::ID_MAP_ENTITY_SPAWN, m_mapEntitySpawnIds);
+				}
+
+				void
+				ToStream(
+					IWriter*							aWriter) const
+				{
+					aWriter->WriteString(m_anchor);
+					aWriter->WriteUInts(m_mapEntitySpawnIds);
+				}
+
+				bool
+				FromStream(
+					IReader*							aReader)
+				{
+					if(!aReader->ReadString(m_anchor))
+						return false;
+					if(!aReader->ReadUInts(m_mapEntitySpawnIds))
+						return false;
+					return true;
+				}
+
+				// Public data
+				std::string							m_anchor;
+				std::vector<uint32_t>				m_mapEntitySpawnIds;
+			};
+
+			Structures()
+			{
+
+			}
+
+			Structures(
+				const SourceNode*						aSource)
+			{
+				aSource->GetObject()->ForEachChild([&](
+					const SourceNode* aChild)
+				{
+					if(aChild->m_tag == "anchor")
+					{
+						TP_VERIFY(GetAnchorSpawn(aChild->m_name) == NULL, aChild->m_debugInfo, "Anchor '%s' already specified.", aChild->m_name.c_str());
+						m_anchorSpawns.push_back(AnchorSpawn(aChild));
+					}
+					else if(aChild->m_name == "map_segments")
+					{
+						aChild->GetIdArray(DataType::ID_MAP_SEGMENT, m_mapSegmentIds);
+					}
+					else if(aChild->m_name == "count")
+					{
+						m_count = UIntRange(aChild);
+					}
+					else if(aChild->m_name == "min_distance")
+					{
+						m_minDistance = aChild->GetUInt32();
+					}
+					else if(aChild->m_name == "placement")
+					{
+						m_placement = SpecialEntity::SourceToPlacement(aChild);
+
+						if(aChild->m_annotation)
+						{
+							TP_VERIFY(aChild->m_annotation->m_children.size() == 2 && aChild->m_annotation->IsArrayType(SourceNode::TYPE_NUMBER), aChild->m_annotation->m_debugInfo, "Invalid annotation.");
+							m_range = UIntRange(aChild->m_annotation.get());
+						}
+
+						TP_VERIFY(m_placement == SpecialEntity::PLACEMENT_FAR_AWAY_FROM_PLAYER_SPAWNS || m_range.has_value(), aChild->m_debugInfo, "Placement requires a range.");
+					}
+					else
+					{
+						TP_VERIFY(false, aChild->m_debugInfo, "'%s' is not a valid item.", aChild->m_name.c_str());
+					}
+				});
+
+				TP_VERIFY(m_mapSegmentIds.size() > 0, aSource->m_debugInfo, "No map segments specified.");
+			}
+
+			void
+			ToStream(
+				IWriter*								aWriter) const
+			{
+				aWriter->WriteUInts(m_mapSegmentIds);
+				m_count.ToStream(aWriter);
+				aWriter->WriteUInt(m_minDistance);
+				aWriter->WritePOD(m_placement);
+				aWriter->WriteOptionalObject(m_range);
+				aWriter->WriteObjects(m_anchorSpawns);
+			}
+
+			bool
+			FromStream(
+				IReader*								aReader)
+			{
+				if(!aReader->ReadUInts(m_mapSegmentIds))
+					return false;
+				if(!m_count.FromStream(aReader))
+					return false;
+				if(!aReader->ReadUInt(m_minDistance))
+					return false;
+				if(!aReader->ReadPOD(m_placement))
+					return false;
+				if(!aReader->ReadOptionalObject(m_range))
+					return false;
+				if(!aReader->ReadObjects(m_anchorSpawns))
+					return false;
+				return true;
+			}
+
+			const AnchorSpawn*
+			GetAnchorSpawn(
+				const std::string&						aAnchor) const
+			{
+				for(const AnchorSpawn& anchorSpawn : m_anchorSpawns)
+				{
+					if(anchorSpawn.m_anchor == aAnchor)
+						return &anchorSpawn;
+				}
+				return NULL;
+			}
+
+			const std::vector<uint32_t>&
+			GetAnchorMapEntitySpawnIds(
+				const Data::MapSegment::Anchor&			aAnchor) const
+			{
+				const AnchorSpawn* anchorSpawn = GetAnchorSpawn(aAnchor.m_name);
+				return anchorSpawn != NULL ? anchorSpawn->m_mapEntitySpawnIds : aAnchor.m_mapEntitySpawnIds;
+			}
+
+			// Public data
+			std::vector<uint32_t>					m_mapSegmentIds;
+			UIntRange								m_count = UIntRange(1);
+			uint32_t								m_minDistance = 0;
+			SpecialEntity::Placement				m_placement = SpecialEntity::INVALID_PLACEMENT;
+			std::optional<UIntRange>				m_range;
+			std::vector<AnchorSpawn>				m_anchorSpawns;
+		};
+
+		struct Caves
+		{
+			struct EntitySpawns
+			{
+				EntitySpawns()
+				{
+
+				}
+
+				EntitySpawns(
+					const SourceNode*					aSource)
+				{
+					TP_VERIFY(aSource->m_annotation && aSource->m_annotation->m_children.size() == 2 && aSource->m_annotation->IsArrayType(SourceNode::TYPE_NUMBER), aSource->m_debugInfo, "Missing distance range, for example 'entity_spawns<[80 90]>'.");
+					m_range = UIntRange(aSource->m_annotation.get());
+					TP_VERIFY(m_range.m_min <= m_range.m_max && m_range.m_max <= 100, aSource->m_annotation->m_debugInfo, "Invalid distance range, must be percentages.");
+
+					aSource->GetObject()->ForEachChild([&](
+						const SourceNode* aChild)
+					{
+						if(aChild->m_name == "count")
+							m_count = UIntRange(aChild);
+						else if(aChild->m_name == "entity_spawn")
+							aChild->GetIdArray(DataType::ID_MAP_ENTITY_SPAWN, m_mapEntitySpawnIds);
+						else
+							TP_VERIFY(false, aChild->m_debugInfo, "'%s' is not a valid item.", aChild->m_name.c_str());
+					});
+
+					TP_VERIFY(m_mapEntitySpawnIds.size() > 0, aSource->m_debugInfo, "No entity spawns specified.");
+					TP_VERIFY(m_count.m_min <= m_count.m_max, aSource->m_debugInfo, "Invalid count.");
+				}
+
+				void
+				ToStream(
+					IWriter*							aWriter) const
+				{
+					m_range.ToStream(aWriter);
+					m_count.ToStream(aWriter);
+					aWriter->WriteUInts(m_mapEntitySpawnIds);
+				}
+
+				bool
+				FromStream(
+					IReader*							aReader)
+				{
+					if(!m_range.FromStream(aReader))
+						return false;
+					if(!m_count.FromStream(aReader))
+						return false;
+					if(!aReader->ReadUInts(m_mapEntitySpawnIds))
+						return false;
+					return true;
+				}
+
+				// Public data
+				UIntRange							m_range;					// Distance from nearest entrance, in percent of the deepest position
+				UIntRange							m_count = UIntRange(1);
+				std::vector<uint32_t>				m_mapEntitySpawnIds;		// Picked at random for each one placed
+			};
+
+			Caves()
+			{
+
+			}
+
+			Caves(
+				const SourceNode*						aSource)
+			{
+				aSource->GetObject()->ForEachChild([&](
+					const SourceNode* aChild)
+				{
+					if(aChild->m_name == "terrain")
+						aChild->GetIdArray(DataType::ID_TERRAIN, m_terrainIds);
+					else if(aChild->m_name == "floor")
+						m_floorTerrainId = aChild->GetId(DataType::ID_TERRAIN);
+					else if(aChild->m_name == "entrance_count")
+						m_entranceCount = UIntRange(aChild);
+					else if(aChild->m_name == "count")
+						m_count = UIntRange(aChild);
+					else if(aChild->m_name == "size")
+						m_size = UIntRange(aChild);
+					else if(aChild->m_name == "margin")
+						m_margin = aChild->GetUInt32();
+					else if(aChild->m_name == "max_entrance_tunnel")
+						m_maxEntranceTunnel = aChild->GetUInt32();
+					else if(aChild->m_name == "min_entrance_distance")
+						m_minEntranceDistance = aChild->GetUInt32();
+					else if(aChild->m_name == "entity_spawns")
+						m_entitySpawns.push_back(EntitySpawns(aChild));
+					else
+						TP_VERIFY(false, aChild->m_debugInfo, "'%s' is not a valid item.", aChild->m_name.c_str());
+				});
+
+				TP_VERIFY(m_terrainIds.size() > 0, aSource->m_debugInfo, "No terrain to dig into specified.");
+				TP_VERIFY(m_floorTerrainId != 0, aSource->m_debugInfo, "No floor terrain specified.");
+				TP_VERIFY(m_margin > 0, aSource->m_debugInfo, "Margin must be at least 1.");
+				TP_VERIFY(m_size.m_min > 0 && m_size.m_min <= m_size.m_max, aSource->m_debugInfo, "Invalid size.");
+				TP_VERIFY(m_entranceCount.m_min > 0 && m_entranceCount.m_min <= m_entranceCount.m_max, aSource->m_debugInfo, "Invalid entrance count.");
+			}
+
+			void
+			ToStream(
+				IWriter*								aWriter) const
+			{
+				aWriter->WriteUInts(m_terrainIds);
+				aWriter->WriteUInt(m_floorTerrainId);
+				m_entranceCount.ToStream(aWriter);
+				m_count.ToStream(aWriter);
+				m_size.ToStream(aWriter);
+				aWriter->WriteUInt(m_margin);
+				aWriter->WriteUInt(m_maxEntranceTunnel);
+				aWriter->WriteUInt(m_minEntranceDistance);
+				aWriter->WriteObjects(m_entitySpawns);
+			}
+
+			bool
+			FromStream(
+				IReader*								aReader)
+			{
+				if(!aReader->ReadUInts(m_terrainIds))
+					return false;
+				if(!aReader->ReadUInt(m_floorTerrainId))
+					return false;
+				if(!m_entranceCount.FromStream(aReader))
+					return false;
+				if(!m_count.FromStream(aReader))
+					return false;
+				if(!m_size.FromStream(aReader))
+					return false;
+				if(!aReader->ReadUInt(m_margin))
+					return false;
+				if(!aReader->ReadUInt(m_maxEntranceTunnel))
+					return false;
+				if(!aReader->ReadUInt(m_minEntranceDistance))
+					return false;
+				if(!aReader->ReadObjects(m_entitySpawns))
+					return false;
+				return true;
+			}
+
+			// Public data
+			std::vector<uint32_t>					m_terrainIds;				// Terrain to dig into
+			uint32_t								m_floorTerrainId = 0;
+			UIntRange								m_entranceCount = UIntRange(1);
+			UIntRange								m_count = UIntRange(1);
+			UIntRange								m_size = UIntRange(60, 120);	// Number of floor positions
+			uint32_t								m_margin = 2;				// Terrain left between the cave and the outside
+			uint32_t								m_maxEntranceTunnel = 12;
+			uint32_t								m_minEntranceDistance = 8;
+			std::vector<EntitySpawns>				m_entitySpawns;				// Placed in each cave
+		};
+
+		// Enemy packs placed anywhere walkable far enough from the player spawns, not only where bosses have influence
+		struct Enemies
+		{
+			Enemies()
+			{
+
+			}
+
+			Enemies(
+				const SourceNode*							aSource)
+			{
+				aSource->GetObject()->ForEachChild([&](
+					const SourceNode* aChild)
+				{
+					if(aChild->m_name == "min_player_spawn_distance")
+						m_minPlayerSpawnDistance = aChild->GetUInt32();
+					else if(aChild->m_name == "pack")
+						m_packs.push_back(Pack(aChild));
+					else
+						TP_VERIFY(false, aChild->m_debugInfo, "'%s' is not a valid item.", aChild->m_name.c_str());
+				});
+
+				TP_VERIFY(m_packs.size() > 0, aSource->m_debugInfo, "No packs specified.");
+			}
+
+			void
+			ToStream(
+				IWriter*									aWriter) const
+			{
+				aWriter->WriteUInt(m_minPlayerSpawnDistance);
+				aWriter->WriteObjects(m_packs);
+			}
+
+			bool
+			FromStream(
+				IReader*									aReader)
+			{
+				if(!aReader->ReadUInt(m_minPlayerSpawnDistance))
+					return false;
+				if(!aReader->ReadObjects(m_packs))
+					return false;
+				return true;
+			}
+
+			// Public data
+			uint32_t								m_minPlayerSpawnDistance = 0;		// Walking distance
+			std::vector<Pack>						m_packs;							// Influence range isn't used
+		};
+
 		struct Builder
 		{
 			uint32_t		GetTerrainPaletteEntry(
@@ -345,9 +709,79 @@ namespace tpublic::MapGenerators
 			void			UpdateZoneMap(
 								const Vec2&					aPosition,
 								uint32_t					aZoneId);
+			const Data::Terrain::Tile* GetTerrainTile(
+								uint32_t							aTerrainId,
+								size_t								aIndex) const;
+			uint32_t		GetTerrainTileSpriteId(
+								uint32_t							aTerrainId,
+								size_t								aIndex) const;
+			uint32_t		GetCaveEntranceSpriteId(
+								size_t								aIndex) const;
+			void			InitCaves();
+			bool			TryDigCave(
+								const Caves&						aCaves,
+								const Vec2&							aEntrance,
+								const std::vector<uint32_t>&		aDepth,
+								std::vector<uint8_t>&				aWalkableMap,
+								std::vector<MapData::EntitySpawn>&	aOutEntitySpawns);
+			void			AddCaveEntrances(
+								const Caves&						aCaves,
+								std::vector<int32_t>&				aFloor,
+								std::vector<Vec2>&					aEntrances,
+								const std::vector<uint32_t>&		aDepth,
+								const std::vector<uint8_t>&			aWalkableMap);
+			void			AddCaveEntitySpawns(
+								const Caves&						aCaves,
+								const std::vector<int32_t>&			aFloor,
+								const std::vector<Vec2>&			aEntrances,
+								std::vector<MapData::EntitySpawn>&	aOutEntitySpawns);
+			bool			IsInCave(
+								const Vec2&							aPosition) const;
+			void			RemoveCavePositions(
+								std::vector<Vec2>&					aPositions) const;
+			Vec2			GetFirstWalkableOutsideCaves() const;
 			void			InitBosses();
+			bool			CanPlacePack(
+								const Pack*							aPack,
+								const Vec2&							aPosition) const;
+			void			PlacePack(
+								const Pack*							aPack,
+								const Vec2&							aPosition,
+								uint32_t							aLevel,
+								uint32_t							aFactionId);
 			void			InitPlayerSpawns();
+			void			InitEnemies();
 			void			InitSpecialEntities();
+			void			GetPlacementPositions(
+								SpecialEntity::Placement			aPlacement,
+								const std::optional<UIntRange>&		aRange,
+								std::vector<Vec2>&					aOut) const;
+			void			InitStructures();
+			bool			CanPlaceStructure(
+								const Data::MapSegment*				aMapSegment,
+								const Vec2&							aPosition,
+								const Structures&					aStructures,
+								const std::set<Vec2>&				aProtectedPositions) const;
+			void			GetStructureFootprint(
+								const Data::MapSegment*				aMapSegment,
+								std::vector<uint8_t>&				aOut) const;
+			bool			KeepStructureConnected(
+								const Data::MapSegment*				aMapSegment,
+								const Vec2&							aPosition,
+								std::vector<int32_t>&				aOutPath);
+			bool			FindStructurePocketPath(
+								const Data::MapSegment*				aMapSegment,
+								const Vec2&							aPosition,
+								const std::vector<uint8_t>&			aFootprint,
+								const std::vector<uint32_t>&		aGroupRoots,
+								const std::vector<bool>&			aUnconnectedRoots,
+								uint32_t							aPocketRoot,
+								std::vector<int32_t>&				aOutPath);
+			void			PlaceStructure(
+								const Data::MapSegment*				aMapSegment,
+								const Vec2&							aPosition,
+								const Structures&					aStructures,
+								const std::vector<int32_t>&			aPath);
 			void			InitRoutes();
 			void			InitZones();
 
@@ -450,13 +884,91 @@ namespace tpublic::MapGenerators
 				uint32_t									m_entityId = 0;
 			};
 
+			struct Structure
+			{
+				const Data::MapSegment*						m_mapSegment = NULL;
+				Vec2										m_position;
+				std::vector<MapData::EntitySpawn>			m_anchorEntitySpawns;
+			};
+
+			enum StructureMapValue : uint8_t
+			{
+				STRUCTURE_MAP_NONE,
+				STRUCTURE_MAP_FOOTPRINT,
+				STRUCTURE_MAP_ENTRANCE,
+				STRUCTURE_MAP_PATH,
+				STRUCTURE_MAP_ANCHOR
+			};
+
+			enum CaveMapValue : uint8_t
+			{
+				CAVE_MAP_NONE,
+				CAVE_MAP_FLOOR,
+				CAVE_MAP_ENTRANCE,
+				CAVE_MAP_APPROACH		// Just outside an entrance, kept clear of structures
+			};
+
+			enum FootprintValue : uint8_t
+			{
+				FOOTPRINT_NONE,			// Not part of the structure, or only a cover tile: terrain decides
+				FOOTPRINT_BLOCKED,
+				FOOTPRINT_WALKABLE
+			};
+
+			// Enemy type picked for each tag context, level and elite flag, so all packs on the map use the same ones
+			struct EnemyTypeKey
+			{
+				struct Hasher
+				{
+					uint32_t
+					operator()(
+						const EnemyTypeKey& aKey) const
+					{
+						uint64_t h = Hash::Splitmix_2_32(aKey.m_level, aKey.m_tagContextId);
+						return (uint32_t)(h ^ (aKey.m_elite ? 1ULL : 0ULL));
+					}
+				};
+
+				bool
+				operator ==(
+					const EnemyTypeKey& aOther) const
+				{
+					return m_tagContextId == aOther.m_tagContextId && m_level == aOther.m_level && m_elite == aOther.m_elite;
+				}
+
+				// Public data
+				uint32_t		m_tagContextId = 0;
+				uint32_t		m_level = 0;
+				bool			m_elite = false;
+			};
+
 			std::vector<std::unique_ptr<Boss>>				m_bosses;
+			std::unordered_map<EnemyTypeKey, uint32_t, EnemyTypeKey::Hasher> m_enemyTypeTable;
+			std::unordered_set<Vec2, Vec2::Hasher>			m_enemyPositions;
+			std::vector<const Enemies*>						m_addEnemies;
 			std::unique_ptr<DistanceField>					m_bossDistanceCombined;
 			std::vector<std::unique_ptr<PlayerSpawn>>		m_playerSpawns;
 			std::unique_ptr<DistanceField>					m_playerSpawnDistanceCombined;
 			std::vector<LevelMapPoint>						m_levelMap;
 			std::vector<Doodad>								m_doodads;
 			std::vector<SpecialEntity>						m_specialEntities;
+			std::set<Vec2>									m_specialEntityPositions;
+			std::vector<Structures>							m_addStructures;
+			std::vector<Structure>							m_structures;
+			std::vector<uint8_t>							m_structureMap;
+			std::vector<uint8_t>							m_passableMap;			// Main walkable area, including walkable structure tiles
+			std::vector<uint32_t>							m_groupMap;				// Connectivity search group per position, valid where m_groupStampMap matches m_groupStamp
+			std::vector<uint32_t>							m_groupStampMap;
+			uint32_t										m_groupStamp = 0;
+			std::vector<Caves>								m_addCaves;
+			std::vector<uint8_t>							m_caveMap;
+			std::vector<uint32_t>							m_caveCoverTerrainMap;	// Terrain that was dug out, its tiles cover the cave
+			std::vector<std::pair<size_t, uint32_t>>		m_caveEntranceCovers;	// Position index and cover tile
+			std::vector<uint32_t>							m_caveStampMap;			// Temporary marks while digging, valid where it matches m_caveStamp
+			std::vector<int32_t>							m_caveParentMap;
+			std::vector<uint32_t>							m_caveCostMap;
+			std::vector<uint32_t>							m_caveStepsMap;
+			uint32_t										m_caveStamp = 0;
 			std::vector<std::unique_ptr<Route>>				m_routes;
 			std::vector<uint32_t>							m_zoneMap;
 			std::vector<PlayerSpawnZoneBoundaryEntity>		m_playerSpawnZoneBoundaryEntities;
@@ -488,6 +1000,9 @@ namespace tpublic::MapGenerators
 				TYPE_ADD_SPECIAL_ENTITY_SPAWN,
 				TYPE_ADD_RANDOM_ROUTE,
 				TYPE_ADD_PLAYER_SPAWN_ZONE_BOUNDARY_ENTITY,
+				TYPE_ADD_STRUCTURES,
+				TYPE_ADD_CAVES,
+				TYPE_ADD_ENEMIES,
 
 				NUM_TYPES
 			};
@@ -533,6 +1048,12 @@ namespace tpublic::MapGenerators
 					return TYPE_ADD_RANDOM_ROUTE;
 				else if (t == "add_player_spawn_zone_boundary_entity")
 					return TYPE_ADD_PLAYER_SPAWN_ZONE_BOUNDARY_ENTITY;
+				else if (t == "add_structures")
+					return TYPE_ADD_STRUCTURES;
+				else if (t == "add_caves")
+					return TYPE_ADD_CAVES;
+				else if (t == "add_enemies")
+					return TYPE_ADD_ENEMIES;
 				TP_VERIFY(false, aSource->m_debugInfo, "'%s' is not a valid execute type.", aSource->m_name.c_str());
 				return INVALID_TYPE;
 			}
@@ -789,7 +1310,7 @@ namespace tpublic::MapGenerators
 
 					for (uint32_t x = 0; x < m_width; x++)
 					{
-						m_tiles[y * m_height + x] = *p;
+						m_tiles[y * m_width + x] = *p;
 						p++;
 					}
 				}
@@ -1780,6 +2301,126 @@ namespace tpublic::MapGenerators
 			SpecialEntity				m_specialEntity;
 		};
 
+		struct ExecuteAddStructures : public IExecute
+		{
+			static const Type TYPE = TYPE_ADD_STRUCTURES;
+
+			ExecuteAddStructures() : IExecute(TYPE) { }
+			virtual	~ExecuteAddStructures() { }
+
+			// IExecute implementation
+			void
+			FromSource(
+				const IExecuteFactory*				/*aFactory*/,
+				const SourceNode*					aSource) override
+			{
+				m_structures = Structures(aSource);
+			}
+
+			void
+			ToStream(
+				IWriter*							aWriter) const override
+			{
+				m_structures.ToStream(aWriter);
+			}
+
+			bool
+			FromStream(
+				const IExecuteFactory*				/*aFactory*/,
+				IReader*							aReader) override
+			{
+				if(!m_structures.FromStream(aReader))
+					return false;
+				return true;
+			}
+
+			void				Run(
+									Builder*			aBuilder) const override;
+
+			// Public data
+			Structures					m_structures;
+		};
+
+		struct ExecuteAddCaves : public IExecute
+		{
+			static const Type TYPE = TYPE_ADD_CAVES;
+
+			ExecuteAddCaves() : IExecute(TYPE) { }
+			virtual	~ExecuteAddCaves() { }
+
+			// IExecute implementation
+			void
+			FromSource(
+				const IExecuteFactory*				/*aFactory*/,
+				const SourceNode*					aSource) override
+			{
+				m_caves = Caves(aSource);
+			}
+
+			void
+			ToStream(
+				IWriter*							aWriter) const override
+			{
+				m_caves.ToStream(aWriter);
+			}
+
+			bool
+			FromStream(
+				const IExecuteFactory*				/*aFactory*/,
+				IReader*							aReader) override
+			{
+				if(!m_caves.FromStream(aReader))
+					return false;
+				return true;
+			}
+
+			void				Run(
+									Builder*			aBuilder) const override;
+
+			// Public data
+			Caves						m_caves;
+		};
+
+		struct ExecuteAddEnemies : public IExecute
+		{
+			static const Type TYPE = TYPE_ADD_ENEMIES;
+
+			ExecuteAddEnemies() : IExecute(TYPE) { }
+			virtual	~ExecuteAddEnemies() { }
+
+			// IExecute implementation
+			void
+			FromSource(
+				const IExecuteFactory*				/*aFactory*/,
+				const SourceNode*					aSource) override
+			{
+				m_enemies = Enemies(aSource);
+			}
+
+			void
+			ToStream(
+				IWriter*							aWriter) const override
+			{
+				m_enemies.ToStream(aWriter);
+			}
+
+			bool
+			FromStream(
+				const IExecuteFactory*				/*aFactory*/,
+				IReader*							aReader) override
+			{
+				if(!m_enemies.FromStream(aReader))
+					return false;
+				return true;
+			}
+
+			void				Run(
+									Builder*			aBuilder) const override;
+
+			// Public data
+			Enemies						m_enemies;
+		};
+
 		struct ExecuteAddRandomRoute : public IExecute
 		{
 			static const Type TYPE = TYPE_ADD_RANDOM_ROUTE;
@@ -1887,6 +2528,12 @@ namespace tpublic::MapGenerators
 							const MapData*				aSourceMapData,
 							const char*					aDebugImagePath,
 							std::unique_ptr<MapData>&	aOutMapData) const override;
+
+		// Data build time checks
+		void			Validate(
+							const Manifest*				aManifest,
+							const char*					aMapName,
+							std::unordered_set<std::string>& aOutErrors) const;
 
 	private:
 

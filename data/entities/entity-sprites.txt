@@ -826,9 +826,9 @@ sprites:
 	sprite man_72: { dead: man_72_dead }
 	sprite lizard_4: { dead: lizard_4_dead }	
 	sprite lizard_5: { dead: lizard_5_dead }	
-	sprite demon_7: { dead: demon_7_dead }	
+	sprite demon_7: { dead: demon_7_dead tags: [ gateway_demon melee ] }	
 	sprite demon_8: { dead: demon_8_dead }	
-	sprite demon_9: { dead: demon_9_dead }	
+	sprite demon_9: { dead: demon_9_dead tags: [ gateway_demon caster ] }	
 	sprite man_73: { dead: man_73_dead }
 	sprite golem_1: { dead: golem_1_dead }
 	sprite golem_2: { dead: golem_2_dead }
@@ -1112,11 +1112,63 @@ sprites:
 	sprite slime_ball_1: { dead: slime_ball_1_dead }
 	sprite slime_ball_2: { dead: slime_ball_2_dead }
 	sprite woman_48: { dead: woman_48_dead }	
-
+	sprite elf_19: { dead: elf_19_dead }	
+	sprite dwarf_25: { dead: dwarf_25_dead }	
+	sprite man_101: { dead: man_101_dead }	
+	sprite stalker_5: { dead: stalker_5_dead }	
+	sprite stalker_6: { dead: stalker_6_dead }	
+	sprite golem_4: { dead: golem_4_dead }	
+	sprite stalker_7: { dead: stalker_7_dead }	
+	sprite golem_5: { dead: golem_5_dead }	
+	sprite dwarf_26: { dead: dwarf_26_dead }	
+	sprite boar_3: { dead: boar_3_dead }	
+	sprite cultist_1: { dead: cultist_1_dead }	
+	sprite cultist_2: { dead: cultist_2_dead }	
+	sprite ghost_5: { dead: ghost_5_dead }	
+	
 	cursor: { position: [ 0 976 ] }
 	sprite slime_ball_1_dead: { }	
 	sprite slime_ball_2_dead: { }	
 	sprite woman_48_dead: { }
+	sprite elf_19_dead: { }
+	sprite dwarf_25_dead: { }
+	sprite man_101_dead: { }
+	sprite stalker_5_dead: { }
+	sprite stalker_6_dead: { }
+	sprite golem_4_dead: { }
+	sprite stalker_7_dead: { }
+	sprite golem_5_dead: { }
+	sprite dwarf_26_dead: { }
+	sprite boar_3_dead: { }
+	sprite cultist_1_dead: { }
+	sprite cultist_2_dead: { }
+	sprite ghost_5_dead: { }
+
+	cursor: { position: [ 0 992 ] }
+	sprite zombie_8: { dead: zombie_8_dead tags: [ undead ] }
+	sprite boar_4: { dead: boar_4_dead }
+	sprite sea_witch_1: { dead: sea_witch_1_dead }
+	sprite myrmidon_1: { dead: myrmidon_1_dead }
+	sprite sea_witch_2: { dead: sea_witch_2_dead }
+	sprite myrmidon_2: { dead: myrmidon_2_dead }
+	sprite sea_witch_3: { dead: sea_witch_3_dead }
+	sprite myrmidon_3: { dead: myrmidon_3_dead }
+	sprite sea_witch_4: { dead: sea_witch_4_dead }
+	sprite myrmidon_4: { dead: myrmidon_4_dead }
+	sprite cow: { dead: cow_dead }
+
+	cursor: { position: [ 0 1008 ] }
+	sprite zombie_8_dead: { }
+	sprite boar_4_dead: { }
+	sprite sea_witch_1_dead: { }
+	sprite myrmidon_1_dead: { }
+	sprite sea_witch_2_dead: { }
+	sprite myrmidon_2_dead: { }
+	sprite sea_witch_3_dead: { }
+	sprite myrmidon_3_dead: { }
+	sprite sea_witch_4_dead: { }
+	sprite myrmidon_4_dead: { }
+	sprite cow_dead: { }
 	
 }
 
@@ -1356,7 +1408,29 @@ sprites:
 	
 	cursor: { position: [ 0 144 ] }
 	sprite jul_tree: { }
-	
+	sprite wall_torch_south_1: { }
+	sprite wall_torch_south_2: { }
+	sprite wall_torch_south_3: { }
+	sprite wall_torch_east_1: { }
+	sprite wall_torch_east_2: { }
+	sprite wall_torch_east_3: { }
+	sprite wall_torch_west_1: { }
+	sprite wall_torch_west_2: { }
+	sprite wall_torch_west_3: { }
+	sprite brazier_1: { }
+	sprite brazier_2: { }
+	sprite brazier_3: { }
+	sprite brazier_green_1: { }
+	sprite brazier_green_2: { }
+	sprite brazier_green_3: { }
+
+	cursor: { position: [ 0 160 ] }
+	sprite brazier_blue_1: { }
+	sprite brazier_blue_2: { }
+	sprite brazier_blue_3: { }
+	sprite spike_gate_1: { }
+	sprite spike_gate_2: { }
+	sprite spike_gate_3: { }
 }
 
 sprites:
@@ -1372,4 +1446,83 @@ sprites:
 	sprite large_orange_gateway_closed_3: { }
 }
 
+sprites:
+{
+	source: "gateway-demons.png"
 
+	size: { width: 16 height: 16 }
+
+	cursor: { position: [ 0 0 ] }
+
+	sprite gateway_demon_1: { dead: gateway_demon_1_dead tags: [ gateway_demon melee ] }
+	sprite gateway_demon_2: { dead: gateway_demon_2_dead tags: [ gateway_demon melee ] }
+	sprite gateway_demon_3: { dead: gateway_demon_3_dead tags: [ gateway_demon melee ] }
+	sprite gateway_demon_4: { dead: gateway_demon_4_dead tags: [ gateway_demon melee ] }
+	sprite gateway_demon_5: { dead: gateway_demon_5_dead tags: [ gateway_demon melee ] }
+	sprite gateway_demon_6: { dead: gateway_demon_6_dead tags: [ gateway_demon melee ] }
+	sprite gateway_demon_7: { dead: gateway_demon_7_dead tags: [ gateway_demon melee ] }
+	sprite gateway_demon_8: { dead: gateway_demon_8_dead tags: [ gateway_demon melee ] }
+
+	cursor: { position: [ 0 16 ] }
+
+	sprite gateway_demon_1_dead: { }
+	sprite gateway_demon_2_dead: { }
+	sprite gateway_demon_3_dead: { }
+	sprite gateway_demon_4_dead: { }
+	sprite gateway_demon_5_dead: { }
+	sprite gateway_demon_6_dead: { }
+	sprite gateway_demon_7_dead: { }
+	sprite gateway_demon_8_dead: { }
+
+	cursor: { position: [ 0 32 ] }
+
+	sprite gateway_demon_caster_1: { dead: gateway_demon_caster_1_dead tags: [ gateway_demon caster ] }
+	sprite gateway_demon_caster_2: { dead: gateway_demon_caster_2_dead tags: [ gateway_demon caster ] }
+	sprite gateway_demon_caster_3: { dead: gateway_demon_caster_3_dead tags: [ gateway_demon caster ] }
+	sprite gateway_demon_caster_4: { dead: gateway_demon_caster_4_dead tags: [ gateway_demon caster ] }
+
+	cursor: { position: [ 0 48 ] }
+
+	sprite gateway_demon_caster_1_dead: { }
+	sprite gateway_demon_caster_2_dead: { }
+	sprite gateway_demon_caster_3_dead: { }
+	sprite gateway_demon_caster_4_dead: { }
+
+	cursor: { position: [ 0 64 ] }
+
+	sprite gateway_demon_boss_1: { dead: gateway_demon_boss_1_dead tags: [ gateway_demon melee boss ] }
+	sprite gateway_demon_boss_2: { dead: gateway_demon_boss_2_dead tags: [ gateway_demon melee boss ] }
+	sprite gateway_demon_boss_3: { dead: gateway_demon_boss_3_dead tags: [ gateway_demon melee boss ] }
+	sprite gateway_demon_boss_4: { dead: gateway_demon_boss_4_dead tags: [ gateway_demon melee boss ] }
+	sprite gateway_demon_boss_5: { dead: gateway_demon_boss_5_dead tags: [ gateway_demon melee boss ] }
+	sprite gateway_demon_boss_6: { dead: gateway_demon_boss_6_dead tags: [ gateway_demon melee boss ] }
+	sprite gateway_demon_boss_7: { dead: gateway_demon_boss_7_dead tags: [ gateway_demon melee boss ] }
+
+	cursor: { position: [ 0 80 ] }
+
+	sprite gateway_demon_boss_1_dead: { }
+	sprite gateway_demon_boss_2_dead: { }
+	sprite gateway_demon_boss_3_dead: { }
+	sprite gateway_demon_boss_4_dead: { }
+	sprite gateway_demon_boss_5_dead: { }
+	sprite gateway_demon_boss_6_dead: { }
+	sprite gateway_demon_boss_7_dead: { }
+
+	cursor: { position: [ 0 96 ] }
+
+	sprite gateway_demon_caster_boss_1: { dead: gateway_demon_caster_boss_1_dead tags: [ gateway_demon caster boss ] }
+	sprite gateway_demon_caster_boss_2: { dead: gateway_demon_caster_boss_2_dead tags: [ gateway_demon caster boss ] }
+	sprite gateway_demon_caster_boss_3: { dead: gateway_demon_caster_boss_3_dead tags: [ gateway_demon caster boss ] }
+	sprite gateway_demon_caster_boss_4: { dead: gateway_demon_caster_boss_4_dead tags: [ gateway_demon caster boss ] }
+	sprite gateway_demon_caster_boss_5: { dead: gateway_demon_caster_boss_5_dead tags: [ gateway_demon caster boss ] }
+	sprite gateway_demon_caster_boss_6: { dead: gateway_demon_caster_boss_6_dead tags: [ gateway_demon caster boss ] }
+
+	cursor: { position: [ 0 112 ] }
+
+	sprite gateway_demon_caster_boss_1_dead: { }
+	sprite gateway_demon_caster_boss_2_dead: { }
+	sprite gateway_demon_caster_boss_3_dead: { }
+	sprite gateway_demon_caster_boss_4_dead: { }
+	sprite gateway_demon_caster_boss_5_dead: { }
+	sprite gateway_demon_caster_boss_6_dead: { }
+}

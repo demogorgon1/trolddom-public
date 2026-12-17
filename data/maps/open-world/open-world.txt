@@ -11,6 +11,10 @@ map_player_spawn lair_of_zuthyg_exit:
 {
 }
 
+map_player_spawn saltclaw_grotto_exit:
+{
+}
+
 map_entity_spawn .sylas:
 {
 	entity .sylas: { weight: 1 }
@@ -483,6 +487,12 @@ map_entity_spawn .gnome_1_quest_item:
 	entity .gnome_1_quest_item: { init_state: default }
 }
 
+map_entity_spawn .frinrir_2_quest_item:
+{
+	spawn_timer: !QUEST_ITEM_RESPAWN_TIMER{}
+	entity .frinrir_2_quest_item: { init_state: default }
+}
+
 map_entity_spawn .zumhorn_1:
 {
 	entity .zumhorn_1: { init_state: default }
@@ -529,6 +539,12 @@ map_portal .lair_of_zuthyg_entrance:
 {
 	animation: !DEFAULT_PORTAL_ANIMATION{}
 	map: lair_of_zuthyg
+}
+
+map_portal .saltclaw_grotto_entrance:
+{
+	animation: !DEFAULT_PORTAL_ANIMATION{}
+	map: saltclaw_grotto
 }
 
 zone .zone_1:
@@ -607,6 +623,13 @@ zone .zone_13:
 {
 	string: "Twilight Thicket"
 	preposition: "in the"
+	ambient_light: [ 170 143 240 ]
+}
+
+zone .zone_14:
+{
+	string: "Brennick's Grove"
+	preposition: "in"
 }
 
 zone .town:
@@ -635,6 +658,11 @@ zone .temple:
 	preposition: "at the"
 }
 
+zone .zone_14_dark:
+{
+	ambient_light: [ 200 163 240 ]
+}
+
 route .town_farm_patrol:
 {
 }
@@ -655,6 +683,19 @@ map_cliff .rocky_cliff_ramp:
 	elevation: 1
 	ramp: true
 }
+
+map_cliff .badlands_cliff: { cliff_style: badlands elevation: 1 }
+map_cliff .badlands_cliff_ramp: { cliff_style: badlands elevation: 1 ramp: true }
+map_cliff .wall_cliff: { cliff_style: wall elevation: 1 }
+map_cliff .wall_cliff_ramp: { cliff_style: wall elevation: 1 ramp: true }
+map_cliff .dummy_cliff_minus_0: { cliff_style: dummy elevation: -1 }
+map_cliff .dummy_cliff_minus_0_ramp: { cliff_style: dummy elevation: -1 ramp: true }
+map_cliff .dummy_cliff_0: { cliff_style: dummy elevation: 0 }
+map_cliff .dummy_cliff_0_ramp: { cliff_style: dummy elevation: 0 ramp: true }
+map_cliff .dummy_cliff_1: { cliff_style: dummy elevation: 1 }
+map_cliff .dummy_cliff_1_ramp: { cliff_style: dummy elevation: 1 ramp: true }
+map_cliff .dummy_cliff_2: { cliff_style: dummy elevation: 2 }
+map_cliff .dummy_cliff_2_ramp: { cliff_style: dummy elevation: 2 ramp: true }
 
 map_palette .tiles:
 {
@@ -691,6 +732,8 @@ map_palette .tiles:
 
 map_palette .stuff:
 {
+	!DEFAULT_MAP_ENTITY_SPAWN_PALETTE{}
+
 	entity_spawn mining: [ 200 200 200 ]
 	entity_spawn herbalism: [ 0 255 0 ]
 	entity_spawn spirit_stone: [ 0 0 0 ]	
@@ -712,10 +755,17 @@ map_palette .stuff:
 	entity_spawn seagull: [ 141 93 13 ]
 	entity_spawn jul_nisse: [ 40 192 91 ]
 	entity_spawn jul_big_man: [ 140 192 91 ]
+	entity_spawn chicken: [ 239 141 21 ]
 	entity_spawn jul_tree: [ 240 192 91 ]
 	entity_spawn jul_voucher_nisse: [ 40 192 191 ]	
 
 	entity_spawn .wildlife: [ 255 255 0 ]
+	entity_spawn .wolves_2: [ 17 203 111 ]
+	entity_spawn .farmer_brennick: [ 17 203 161 ]
+	entity_spawn .farmer_brennick_cow: [ 47 203 111 ]
+	entity_spawn .farmer_brennick_cow_ambush_1: [ 77 203 61 ]
+	entity_spawn .farmer_brennick_cow_ambush_2: [ 77 23 211 ]
+	entity_spawn .farmer_brennick_cow_ambush_3: [ 107 23 161 ]
 	entity_spawn .sylas: [ 255 189 0 ]
 	entity_spawn .rob_beaurichard: [ 12 189 87 ]
 	entity_spawn .elysia: [ 240 189 0 ]
@@ -795,7 +845,8 @@ map_palette .stuff:
 	entity_spawn .elysia_quest_item: [ 53 13 169 ]		
 	entity_spawn .elysia_quest_item_2: [ 54 13 169 ]		
 	entity_spawn .werner_quest_item: [ 54 104 169 ]		
-	entity_spawn .gnome_1_quest_item: [ 53 13 162 ]		
+	entity_spawn .gnome_1_quest_item: [ 53 13 162 ]
+	entity_spawn .frinrir_2_quest_item: [ 17 203 61 ]
 	entity_spawn .zumhorn_1: [ 40 50 219 ]
 	entity_spawn .zumhorn_2: [ 255 104 102 ]
 	entity_spawn .zumhorn_2_boss: [ 205 104 102 ]
@@ -811,10 +862,12 @@ map_palette .stuff:
 	player_spawn open_world_player_spawn_witch: [ 0 0 253 ]
 	player_spawn dungeon_1_exit: [ 0 0 200 ]	
 	player_spawn lair_of_zuthyg_exit: [ 10 20 200 ]	
-	player_spawn open_world_thalvaron_from: [ 100 20 200 ]	
-	
-	portal .dungeon_1_entrance: [ 0 234 0 ]	
-	portal .lair_of_zuthyg_entrance: [ 10 234 20 ]	
+	player_spawn open_world_thalvaron_from: [ 100 20 200 ]
+	player_spawn saltclaw_grotto_exit: [ 20 20 200 ]
+
+	portal .dungeon_1_entrance: [ 0 234 0 ]
+	portal .lair_of_zuthyg_entrance: [ 10 234 20 ]
+	portal .saltclaw_grotto_entrance: [ 20 234 40 ]
 	
 	wall stone_wall: [ 128 128 128 ]
 }
@@ -848,6 +901,7 @@ map_palette .zones:
 	zone .zone_11: [ 168 65 243 ]	
 	zone .zone_12: [ 144 230 255 ]	
 	zone .zone_13: [ 239 204 26 ]	
+	zone .zone_14: [ 149 43 185 ]
 }
 
 map_palette .sub_zones:
@@ -856,12 +910,26 @@ map_palette .sub_zones:
 	sub_zone .undead: [ 64 211 154 ]
 	sub_zone .junjun: [ 64 111 211 ]
 	sub_zone .temple: [ 88 211 64 ]
+	sub_zone .zone_14_dark: [ 20 119 191 ]
+}
+
+map_palette .music:
+{
+	music .music_cape_arrival: [ 38 229 180 ]
+	music .music_southshore: [ 38 75 229 ]
+	music .music_aetheris_bay: [ 26 44 137 ]
+	music .music_eldertree_woods: [ 217 38 229 ]
+	music .music_bramble_heath: [ 116 26 137 ]
+	music .music_black_woods: [ 80 137 26 ]
+	music .music_twilight_thicket: [ 38 211 229 ]
+	music .music_aetheris_mountains: [ 229 149 38 ]
 }
 
 map_palette .routes:
 {
 	route .town_farm_patrol: [ 34 208 163 ]
 	route .default_patrol: [ 192 16 186 ]
+	route .farmer_brennick_cow_escort: [ 137 23 111 ]
 }
 
 map_palette .doodads:
@@ -886,7 +954,11 @@ map_palette .doodads:
 	doodad wall_banner_blacksmithing: [ 243 59 53 ]
 	doodad tent: [ 249 51 53 ]	
 	doodad wall_banner_dark_green: [ 143 59 13 ]
-	doodad ship: [ 193 173 119 ]	
+	doodad ship: [ 193 173 119 ]
+	doodad stone_stairs: [ 192 173 19 ]
+	doodad wood_stairs: [ 192 19 173 ]
+	doodad stone_stairs_reversed: [ 19 173 192 ]
+	doodad wood_stairs_reversed: [ 173 19 192 ]
 }
 
 map_palette .flags:
@@ -898,15 +970,41 @@ map_palette .cliffs:
 {
 	cliff .rocky_cliff: [ 197 169 34 ]
 	cliff .rocky_cliff_ramp: [ 36 152 174 ]
+
+	cliff .badlands_cliff: [ 97 169 34 ]
+	cliff .badlands_cliff_ramp: [ 136 152 74 ]
+
+	cliff .wall_cliff: [ 197 169 134 ]
+	cliff .wall_cliff_ramp: [ 136 152 174 ]
+
+	cliff .dummy_cliff_minus_0: [ 167 18 224 ]
+	cliff .dummy_cliff_minus_0_ramp: [ 146 56 134 ]
+
+	cliff .dummy_cliff_0: [ 137 18 124 ]
+	cliff .dummy_cliff_0_ramp: [ 116 56 134 ]
+
+	cliff .dummy_cliff_1: [ 197 16 134 ]
+	cliff .dummy_cliff_1_ramp: [ 136 52 174 ]
+
+	cliff .dummy_cliff_2: [ 197 169 234 ]
+	cliff .dummy_cliff_2_ramp: [ 136 252 174 ]
+}
+
+map_palette .ocean_and_rivers:
+{
+	flags<[ ocean ]>: [ 0 0 200 ]
+	flags<[ river ]>: [ 0 100 180 ]
 }
 
 map open_world:
 {
 	string: "Aetheris Isle"
+	music: !ZONE_MUSIC{ _params: meadow_pastoral _seed: 294 _palette: strings_and_harpsichord _mode: dorian }
 	type: open_world
 	default_tile: water
 	default_player_spawn: .player_spawn
 	default_fishing_loot_table: fish
+	default_fishing_map_entity_spawn: fishing_monsters
 	view_attenuation: 0
 	view_attenuation_bias: 0
 	view_hidden_visibility: 45	
@@ -924,53 +1022,63 @@ map open_world:
 	[
 		{
 			palettes:	[ .tiles ]
-			source:		"open-world-0.png"
+			source:		"open-world-tiles.png"
 		}
 
 		{
 			palettes:	[ .stuff ]
-			source:		"open-world-1.png"
+			source:		"open-world-stuff.png"
 		}
 		
 		{
 			palettes:	[ .levels ]
-			source:		"open-world-2.png"
+			source:		"open-world-levels.png"
 		}		
 		
 		{
 			palettes:	[ .zones ]
-			source:		"open-world-3.png"
+			source:		"open-world-zones.png"
 		}				
 		
 		{ 
 			palettes: 	[ .tiles ]
-			source:		"open-world-4.png"
+			source:		"open-world-cover.png"
 			cover: 		true
 		}
 		
 		{
 			palettes:	[ .sub_zones ]
-			source:		"open-world-5.png"
+			source:		"open-world-subzones.png"
 		}						
+
+		{
+			palettes:	[ .music ]
+			source:		"open-world-music.png"
+		}
 		
 		{
 			palettes:	[ .routes ]
-			source:		"open-world-6.png"
+			source:		"open-world-routes.png"
 		}								
 		
 		{
 			palettes:	[ .doodads ]
-			source:		"open-world-7.png"
+			source:		"open-world-doodads.png"
 		}								
 
 		{
 			palettes:	[ .flags ]
-			source:		"open-world-8.png"
+			source:		"open-world-flags.png"
 		}								
 
 		{
 			palettes:	[ .cliffs ]
-			source:		"open-world-9.png"
+			source:		"open-world-cliffs.png"
+		}								
+		
+		{
+			palettes:	[ .ocean_and_rivers ]
+			source:		"open-world-ocean-and-rivers.png"
 		}								
 		
 	]

@@ -139,6 +139,7 @@ entity .survival_start_object:
 	
 	systems: [ openable ]
 	
+	flags: [ immobile ]
 	components:
 	{
 		position: { }		
@@ -178,6 +179,7 @@ entity .survival_start_object:
 map trial_of_fire:
 {
 	string: "Trial of Fire"
+	music: !ZONE_MUSIC{ _params: realm_fire _seed: 76 _palette: synth_dungeon _mode: harmonic_minor }
 	type: private
 	default_player_spawn: .player_spawn
 	has_dynamic_overview_map: true
@@ -186,6 +188,7 @@ map trial_of_fire:
 	
 	default_tile: lava_b	
 	default_fishing_loot_table: fish_realm_of_fire
+	default_fishing_map_entity_spawn: fishing_monsters_lava_22
 	view_attenuation: 0
 	view_attenuation_bias: 0
 	view_hidden_visibility: 45			
@@ -398,6 +401,7 @@ map trial_of_fire:
 					maps: [ { map: thalvaron map_player_spawn: thalvaron_trial_of_fire_return_spawn } ]
 					schedule: none
 				}
+				light_emitter<static>: { color: [ 1 0.6 0.2 ] radius: 4 }
 				sprite<static>: 
 				{ 
 					animations:

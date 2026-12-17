@@ -22,6 +22,7 @@
 !define NPC
 {
 	string: @_string
+	<exists _immobile> flags: [ immobile ]
 
 	systems: 
 	[ 
@@ -489,3 +490,43 @@
 		}				
 	}	
 }
+
+#####################################################
+# Macro for defining openable items
+
+!define OPENABLE_ITEM
+{
+	string: @_string
+	icon: @_icon
+	rarity: @_rarity
+	item_level: @_level
+	type: miscellaneous
+	flags: [ openable ]
+	<exists _flavor> flavor: @_flavor
+	<exists _stack> stack: @_stack
+	<exists _loot_groups> loot_groups: @_loot_groups
+	<exists _level_range> level_range: @_level_range
+	use_ability: $ability [ string icon ]
+	{
+		flags: [ target_self item ]
+		states: [ default ]
+		cast_time: 10
+		cooldowns: [ global ]
+		consume_items: { entry: { item: @_id quantity: 1 } }
+		produce_items_loot_table: { loot_table: @_loot_table level: @_loot_level }
+	}
+}
+
+#####################################################
+# Fishing loot table slot for a rare lockbox on top of the fish (see items/lockboxes.txt)
+
+!define FISHING_LOCKBOX { possibility: { weight: 99 } possibility: { weight: 1 loot_group: fishing_lockboxes } }
+
+#####################################################
+# Generated music for a zone or map: music: !ZONE_MUSIC{ _params: forest_calm _seed: 1234 _palette: choir_and_harp _mode: dorian _atmosphere: cave }
+# _params is a music_gen_params (see sound/music/music-gen-params.txt in kaos), _seed picks instruments, key, tempo and theme.
+# _palette (choir_and_harp, strings_and_harpsichord, crypt_organ, synth_dungeon, heroic_hall, glass_cavern), _mode (dorian,
+# aeolian, harmonic_minor, phrygian, from bright to dark) and _atmosphere (hall, cathedral, crypt, cave,
+# open_air: the space the music is played in) are optional: set them to keep the character if the generator changes.
+
+!define ZONE_MUSIC $sound { music_gen: { params: @_params seed: @_seed <exists _palette> palette: @_palette <exists _mode> mode: @_mode <exists _atmosphere> atmosphere: @_atmosphere } }

@@ -15,9 +15,9 @@ dialogue_screen .caelum_trainer: !DEFAULT_FIRST_AID_TRAINER{}
 
 dialogue_screen .caelum_greetings:
 {
-	text: 
-	[	
-		"What can I do for you?"
+	text:
+	[
+		"If you're bleeding, sit down. If you want to learn how to stop other people from bleeding, stay standing."
 	]
 	
 	options:

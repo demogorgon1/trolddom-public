@@ -1,5 +1,9 @@
 #pragma once
 
+#if defined(WIN32)
+	#pragma warning(disable: 4702) // Unreachable code, triggered by /LTCG in release builds
+#endif
+
 #include <atomic>
 #include <filesystem>
 #include <functional>
@@ -59,6 +63,9 @@
 		} while(false)
 
 #endif
+
+#define TP_PACKED_BEGIN _Pragma("pack(push, 1)")
+#define TP_PACKED_END _Pragma("pack(pop)")
 
 #define TP_UNUSED(_X) (void)_X;
 

@@ -30,6 +30,8 @@ map_palette .tiles: !DEFAULT_TILE_PALETTE{}
 
 map_palette .stuff:
 {
+	!DEFAULT_MAP_ENTITY_SPAWN_PALETTE{}
+	
 	wall stone_wall: [ 128 128 128 ]
 
 	player_spawn .player_spawn: [ 0 0 255 ]
@@ -169,12 +171,14 @@ map_palette .cliffs:
 map valoris_insurgency:
 {
 	string: "Valoris Insurgency"
+	music: !ZONE_MUSIC{ _params: fortress_military _seed: 54 _palette: strings_and_harpsichord _mode: phrygian }
 	type: private
 	reset: manual
 	default_tile: dungeon_wall
 	default_player_spawn: .player_spawn
 	default_exit_portal: .exit
 	default_fishing_loot_table: fish
+	default_fishing_map_entity_spawn: fishing_monsters
 	view_attenuation: 0
 	view_attenuation_bias: 0
 	view_hidden_visibility: 45	

@@ -17,6 +17,7 @@ talent_tree priest_condemnation:
 		talent priest_creeping_guilt: "I"
 		talent priest_spiritual_justice: "J"
 		talent priest_mass_hysteria: "K"
+		talent priest_condemnation_inner_calm: "Z"
 		sprite talent_tree_down_arrow: "d"						
 		sprite talent_tree_right_arrow: "r"				
 		sprite talent_tree_left_arrow: "l"				
@@ -34,7 +35,7 @@ talent_tree priest_condemnation:
 		"d.w-z.|"
 		"JlH.F.|"
 		"....|.d"
-		"....|.I"
+		"..Z.|.I"
 		"....d.."
 		"....K.."
 	]
@@ -582,27 +583,27 @@ talent priest_improved_condemnation:
 
 ability_modifier improved_condemnation_1:
 {	
-	description: "Increases critical strike chance of Condemnation by 6%."	
+	description: "Increases critical strike chance of Condemnation by 10%."	
 }
 
 ability_modifier improved_condemnation_2:
 {	
-	description: "Increases critical strike chance of Condemnation by 12%."	
+	description: "Increases critical strike chance of Condemnation by 20%."	
 }
 
 ability_modifier improved_condemnation_3:
 {	
-	description: "Increases critical strike chance of Condemnation by 18%."	
+	description: "Increases critical strike chance of Condemnation by 30%."	
 }
 
 ability_modifier improved_condemnation_4:
 {	
-	description: "Increases critical strike chance of Condemnation by 24%."	
+	description: "Increases critical strike chance of Condemnation by 40%."	
 }
 
 ability_modifier improved_condemnation_5:
 {	
-	description: "Increases critical strike chance of Condemnation by 30%."	
+	description: "Increases critical strike chance of Condemnation by 50%."	
 }
 
 ###############################################################################
@@ -851,4 +852,45 @@ ability condemnation:
 	}
 }
 
+###############################################################################
+# Inner Calm
 
+talent priest_condemnation_inner_calm:
+{
+	string: "Inner Calm"
+	icon: icon_improved_meditation
+	talent_tree_points_required: 15
+	points:
+	[
+		{ aura: priest_condemnation_inner_calm_1 }
+		{ aura: priest_condemnation_inner_calm_2 }
+	]
+}
+
+aura priest_condemnation_inner_calm_1:
+{
+	flags: [ persist_in_death ]
+	type: hidden
+	description: "When you're hit by a hostile spell, you have a 10% chance to restore mana as if Meditation had restored it once."
+	aura_effect combat_event_trigger:
+	{
+		combat_event<target>: [ hit critical ]
+		combat_event_ability_mask: [ spell offensive ]
+		ability<target>: meditation_tick
+		probability: 10
+	}
+}
+
+aura priest_condemnation_inner_calm_2:
+{
+	flags: [ persist_in_death ]
+	type: hidden
+	description: "When you're hit by a hostile spell, you have a 20% chance to restore mana as if Meditation had restored it once."
+	aura_effect combat_event_trigger:
+	{
+		combat_event<target>: [ hit critical ]
+		combat_event_ability_mask: [ spell offensive ]
+		ability<target>: meditation_tick
+		probability: 20
+	}
+}

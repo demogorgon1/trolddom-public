@@ -34,6 +34,8 @@ map_palette .tiles: !DEFAULT_TILE_PALETTE{}
 
 map_palette .stuff:
 {
+	!DEFAULT_MAP_ENTITY_SPAWN_PALETTE{}
+	
 	player_spawn .player_spawn: [ 0 0 255 ]
 	
 	portal .exit: [ 0 253 0 ]	
@@ -162,12 +164,14 @@ map_palette .cliffs:
 map karethi_temple:
 {
 	string: "Karethi Temple"
+	music: !ZONE_MUSIC{ _params: cult_profane _seed: 199 _palette: choir_and_harp _mode: phrygian }
 	type: private
 	reset: manual
 	default_tile: rocks
 	default_player_spawn: .player_spawn
 	default_exit_portal: .exit
 	default_fishing_loot_table: fish
+	default_fishing_map_entity_spawn: fishing_monsters
 	view_attenuation: 0
 	view_attenuation_bias: 0
 	view_hidden_visibility: 45	

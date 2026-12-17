@@ -6,6 +6,7 @@ tile_layering:
 	
 	# Natural walkables
 	molten_rock
+	molten_rock_2
 	ice
 	fs_ground_2
 	mud
@@ -18,6 +19,8 @@ tile_layering:
 	sand_2
 	badlands_2
 	sand_3
+	brown_grass
+	red_grass
 	grass_2
 	grass
 	dark_grass_2
@@ -52,6 +55,10 @@ tile_layering:
 	badlands_rocks
 	crystals_1
 	black_rocks
+	
+	# Misc view blockers
+	spines
+	spines_2
 ]
 
 base_tile_border_pattern_sprite: grass

@@ -9,8 +9,8 @@ dialogue_screen .bar_patron_bill_dialogue_2:
 
 dialogue_screen .bar_patron_bill_dialogue:
 {
-	text: 
-	[	
+	text:
+	[
 		"Hello?"
 	]		
 	

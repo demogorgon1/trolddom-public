@@ -91,12 +91,19 @@ loot_group fish_jungle: { }
 loot_group fish_skaldrun: { } 
 loot_group fish_realm_of_fire: { } 
 loot_group fish_slime_common: { } 
-loot_group fish_slime_uncommon: { } 
+loot_group fish_slime_uncommon: { }
+loot_group fish_ashira: { }
+loot_group fish_ashira_corrupted: { }
+loot_group fish_river: { }
+loot_group fish_ocean: { }
+loot_group fishing_lockboxes: { }
 
-loot_table fish: { slots: [ { possibility: { weight: 1 loot_group: fish } } ] }
-loot_table fish_jungle: { slots: [ { possibility: { weight: 2 loot_group: fish_jungle } possibility: { weight: 1 loot_group: fish } } ] }
-loot_table fish_skaldrun: { slots: [ { possibility: { weight: 2 loot_group: fish_skaldrun } possibility: { weight: 1 loot_group: fish } } ] }
-loot_table fish_slime: { slots: [ { possibility: { weight: 5 loot_group: fish_slime_common } possibility: { weight: 1 loot_group: fish_slime_uncommon } } ] }
+loot_table fish: { slots: [ { possibility: { weight: 1 loot_group: fish } possibility: { weight: 1 loot_group: fish_river must_have_world_flags: [ river ] skip_if_empty: true } possibility: { weight: 1 loot_group: fish_ocean must_have_world_flags: [ ocean ] skip_if_empty: true } } !FISHING_LOCKBOX{} ] }
+loot_table fish_jungle: { slots: [ { possibility: { weight: 2 loot_group: fish_jungle } possibility: { weight: 1 loot_group: fish } possibility: { weight: 1 loot_group: fish_river must_have_world_flags: [ river ] skip_if_empty: true } possibility: { weight: 1 loot_group: fish_ocean must_have_world_flags: [ ocean ] skip_if_empty: true } } !FISHING_LOCKBOX{} ] }
+loot_table fish_skaldrun: { slots: [ { possibility: { weight: 2 loot_group: fish_skaldrun must_have_world_flags: [ ocean ] skip_if_empty: true } possibility: { weight: 1 loot_group: fish } possibility: { weight: 1 loot_group: fish_river must_have_world_flags: [ river ] skip_if_empty: true } possibility: { weight: 1 loot_group: fish_ocean must_have_world_flags: [ ocean ] skip_if_empty: true } } !FISHING_LOCKBOX{} ] }
+loot_table fish_slime: { slots: [ { possibility: { weight: 5 loot_group: fish_slime_common } possibility: { weight: 1 loot_group: fish_slime_uncommon } } !FISHING_LOCKBOX{} ] }
+loot_table fish_ashira: { slots: [ { possibility: { weight: 2 loot_group: fish_ashira } possibility: { weight: 1 loot_group: fish } possibility: { weight: 1 loot_group: fish_river must_have_world_flags: [ river ] skip_if_empty: true } possibility: { weight: 1 loot_group: fish_ocean must_have_world_flags: [ ocean ] skip_if_empty: true } } !FISHING_LOCKBOX{} ] }
+loot_table fish_ashira_corrupted: { slots: [ { possibility: { weight: 2 loot_group: fish_ashira_corrupted } possibility: { weight: 1 loot_group: fish_ashira } } !FISHING_LOCKBOX{} ] }
 
 loot_table fish_realm_of_fire: 
 { 
@@ -157,7 +164,7 @@ item item_eel:
 
 item item_blue_moonfish:
 {
-	loot_groups: [ fish ]		
+	loot_groups: [ fish_ocean ]		
 	string: "Blue Moonfish"
 	icon: icon_fish_2
 	stack: 20
@@ -227,7 +234,7 @@ item item_mistveil:
 	icon: icon_fish_7
 	stack: 20
 	item_level: 20
-	level_range: [ 20 30 ]
+	level_range: [ 20 32 ]
 }
 
 ################################################################################
@@ -240,7 +247,7 @@ item item_skaldrun_snapper:
 	icon: icon_fish_8
 	stack: 20
 	item_level: 22
-	level_range: [ 21 30 ]
+	level_range: [ 21 32 ]
 }
 
 ################################################################################
@@ -253,7 +260,7 @@ item item_piranha:
 	icon: icon_fish_9
 	stack: 20
 	item_level: 22
-	level_range: [ 20 30 ]
+	level_range: [ 20 32 ]
 }
 
 ################################################################################
@@ -266,7 +273,7 @@ item item_lava_shrimp:
 	icon: icon_lava_shrimp
 	stack: 20
 	item_level: 25
-	level_range: [ 20 30 ]
+	level_range: [ 20 32 ]
 }
 
 ################################################################################
@@ -279,7 +286,7 @@ item item_slime_worms:
 	icon: icon_worm_2
 	stack: 20
 	item_level: 20
-	level_range: [ 18 30 ]
+	level_range: [ 18 32 ]
 }
 
 ################################################################################
@@ -292,5 +299,96 @@ item item_majestic_slime_eel:
 	icon: icon_eel_2
 	stack: 20
 	item_level: 20
-	level_range: [ 18 30 ]
+	level_range: [ 18 32 ]
+}
+################################################################################
+# Ashiran Rustfin
+
+item item_ashiran_rustfin:
+{
+	loot_groups: [ fish_ashira ]		
+	string: "Ashiran Rustfin"
+	icon: icon_fish_10
+	stack: 20
+	item_level: 29
+	level_range: [ 28 32 ]
+}
+
+################################################################################
+# Hollowgill
+
+item item_hollowgill:
+{
+	loot_groups: [ fish_ashira_corrupted ]		
+	string: "Hollowgill"
+	icon: icon_fish_11
+	flavor: "It has no eyes, and it is still looking at you."
+	stack: 20
+	item_level: 30
+	level_range: [ 28 32 ]
+}
+
+################################################################################
+# Deepwater Grouper
+
+item item_deepwater_grouper:
+{
+	loot_groups: [ fish_ocean ]		
+	string: "Deepwater Grouper"
+	icon: icon_fish_12
+	stack: 20
+	item_level: 32
+	level_range: [ 31 37 ]
+}
+
+################################################################################
+# Silverfin Grayling (rivers only)
+
+item item_silverfin_grayling:
+{
+	loot_groups: [ fish_river ]		
+	string: "Silverfin Grayling"
+	icon: icon_fish_13
+	stack: 20
+	item_level: 10
+	level_range: [ 10 17 ]
+}
+
+################################################################################
+# Streamrunner Pike (rivers only)
+
+item item_streamrunner_pike:
+{
+	loot_groups: [ fish_river ]		
+	string: "Streamrunner Pike"
+	icon: icon_fish_14
+	stack: 20
+	item_level: 15
+	level_range: [ 15 22 ]
+}
+
+################################################################################
+# Riverback Salmon (rivers only)
+
+item item_riverback_salmon:
+{
+	loot_groups: [ fish_river ]		
+	string: "Riverback Salmon"
+	icon: icon_fish_15
+	stack: 20
+	item_level: 20
+	level_range: [ 20 27 ]
+}
+
+################################################################################
+# Mudwhisker Catfish (rivers only)
+
+item item_mudwhisker_catfish:
+{
+	loot_groups: [ fish_river ]		
+	string: "Mudwhisker Catfish"
+	icon: icon_fish_16
+	stack: 20
+	item_level: 25
+	level_range: [ 25 32 ]
 }

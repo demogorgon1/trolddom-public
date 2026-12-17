@@ -54,6 +54,7 @@ namespace tpublic
 			ID_CANNOT_DO_THAT_MOUNTED,
 			ID_ALREADY_HAS_ITEM,
 			ID_SKILL_LEVEL_NOT_HIGH_ENOUGH,
+			ID_MAIL_TOO_LONG,
 
 			NUM_IDS
 		};
@@ -118,6 +119,7 @@ namespace tpublic
 			{ "Can't do that while mounted!" },
 			{ "Already has item!" },
 			{ "Skill level not high enough! "},
+			{ "Mail is too long!" },
 		};
 
 		static_assert(sizeof(INFO) / sizeof(Info) == NUM_IDS);

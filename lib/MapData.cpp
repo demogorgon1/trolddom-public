@@ -2,12 +2,15 @@
 
 #include <tpublic/Data/CliffStyle.h>
 #include <tpublic/Data/Doodad.h>
+#include <tpublic/Data/Entity.h>
 #include <tpublic/Data/MapCliff.h>
 #include <tpublic/Data/MapEntitySpawn.h>
 #include <tpublic/Data/MapPalette.h>
 #include <tpublic/Data/Sprite.h>
 #include <tpublic/Data/Wall.h>
+#include <tpublic/Data/Zone.h>
 
+#include <tpublic/AmbientLightMap.h>
 #include <tpublic/AutoDoodads.h>
 #include <tpublic/CliffBuilder.h>
 #include <tpublic/DebugPrintTimer.h>
@@ -242,6 +245,10 @@ namespace tpublic
 			flagsMap.resize(m_width * m_height, 0);
 			bool hasFlagsMap = false;
 
+			std::vector<uint32_t> musicMap;
+			musicMap.resize(m_width * m_height, 0);
+			bool hasMusicMap = false;
+
 			std::unique_ptr<CliffBuilder> cliffBuilder;
 
 			std::unordered_map<Vec2, uint32_t, Vec2::Hasher> doodadCoverageMap;
@@ -260,7 +267,7 @@ namespace tpublic
 					for(const Data::MapPalette::Entry& paletteEntry : palette->m_entries)
 					{
 						uint32_t key = _MakeColorKey(paletteEntry.m_color.m_r, paletteEntry.m_color.m_g, paletteEntry.m_color.m_b);
-						TP_VERIFY(combinedPalette.find(key) == combinedPalette.end(), layer->m_debugInfo, "Source color defined by multiple palettes used at the same time.");
+						TP_VERIFY(combinedPalette.find(key) == combinedPalette.end(), layer->m_debugInfo, "Source color defined by multiple palettes used at the same time (layer '%s').", layer->m_source.c_str());
 						combinedPalette[key] = &paletteEntry;
 					}
 				}
@@ -278,7 +285,7 @@ namespace tpublic
 							{
 								uint32_t key = _MakeColorKey(src->m_r, src->m_g, src->m_b);
 								CombinedPalette::iterator i = combinedPalette.find(key);
-								TP_VERIFY(i != combinedPalette.end(), layer->m_debugInfo, "Source color not defined in any palette: %u %u %u (%d, %d)", src->m_r, src->m_g, src->m_b, x, y);
+								TP_VERIFY(i != combinedPalette.end(), layer->m_debugInfo, "Source color not defined in any palette: %u %u %u (%d, %d) in layer '%s'", src->m_r, src->m_g, src->m_b, x, y, layer->m_source.c_str());
 
 								const Data::MapPalette::Entry* entry = i->second;
 
@@ -288,7 +295,7 @@ namespace tpublic
 
 								if(layer->m_cover)
 								{
-									TP_VERIFY(entry->m_type == Data::MapPalette::ENTRY_TYPE_TILE, layer->m_debugInfo, "Cover layer can only have tiles.");
+									TP_VERIFY(entry->m_type == Data::MapPalette::ENTRY_TYPE_TILE, layer->m_debugInfo, "Cover layer can only have tiles (%d, %d) in layer '%s'.", x, y, layer->m_source.c_str());
 									coverMap[mapX + mapY * m_width] = entry->m_value;
 									hasCoverMap = true;
 								}
@@ -355,7 +362,7 @@ namespace tpublic
 										break;
 
 									case Data::MapPalette::ENTRY_TYPE_FLAGS:
-										flagsMap[mapX + mapY * m_width] = (uint8_t)entry->m_value;
+										flagsMap[mapX + mapY * m_width] |= (uint8_t)entry->m_value;	// Combined, so each flag can have its own layer
 										hasFlagsMap = true;
 										break;
 
@@ -369,6 +376,16 @@ namespace tpublic
 											cliffBuilder->AddCliff({ mapX, mapY }, cliffStyle, mapCliff->m_elevation, mapCliff->m_ramp);
 											m_elevationMap[mapX + mapY * m_width] = mapCliff->m_elevation;
 										}
+										break;
+
+									case Data::MapPalette::ENTRY_TYPE_MUSIC:
+										musicMap[mapX + mapY * m_width] = entry->m_value;
+										hasMusicMap = true;
+										break;
+
+									case Data::MapPalette::ENTRY_TYPE_STRUCTURE_ENTRANCE:
+									case Data::MapPalette::ENTRY_TYPE_STRUCTURE_ANCHOR:
+										TP_VERIFY(false, layer->m_debugInfo, "Structure entrances and anchors can only be used in structure sheets (%d, %d) in layer '%s'.", x, y, layer->m_source.c_str());
 										break;
 
 									default:
@@ -399,6 +416,48 @@ namespace tpublic
 				{
 					m_worldInfoMap = std::make_unique<WorldInfoMap>();
 					m_worldInfoMap->Build(aManifest, m_width, m_height, &levelMap[0], &zoneMap[0], &subZoneMap[0], &flagsMap[0]);
+				}
+
+				m_ambientLightMap = AmbientLightMap::Build(aManifest, m_width, m_height, hasZoneMap ? &zoneMap[0] : NULL, hasSubZoneMap ? &subZoneMap[0] : NULL,
+					m_mapInfo.m_ambientLight.value_or(Image::RGBA(255, 255, 255, 255)));
+			}
+
+			if(hasMusicMap)
+			{
+				// Zones and sub zones without their own music get the music with the most pixels inside them, so the music
+				// layer can be drawn roughly
+				typedef std::map<uint32_t, uint32_t> MusicCounts;
+				std::unordered_map<uint32_t, MusicCounts> zoneMusicCounts;
+
+				for(size_t i = 0; i < musicMap.size(); i++)
+				{
+					if(musicMap[i] == 0)
+						continue;
+
+					if(zoneMap[i] != 0)
+						zoneMusicCounts[zoneMap[i]][musicMap[i]]++;
+					if(subZoneMap[i] != 0)
+						zoneMusicCounts[subZoneMap[i]][musicMap[i]]++;
+				}
+
+				for(const std::pair<const uint32_t, MusicCounts>& zoneMusicCount : zoneMusicCounts)
+				{
+					if(aManifest->GetById<Data::Zone>(zoneMusicCount.first)->m_musicSoundId != 0)
+						continue;
+
+					// Ties go to the lowest sound id, so builds are the same every time
+					uint32_t bestSoundId = 0;
+					uint32_t bestCount = 0;
+					for(const std::pair<const uint32_t, uint32_t>& musicCount : zoneMusicCount.second)
+					{
+						if(musicCount.second > bestCount)
+						{
+							bestSoundId = musicCount.first;
+							bestCount = musicCount.second;
+						}
+					}
+
+					m_zoneMusicSoundIds[zoneMusicCount.first] = bestSoundId;
 				}
 			}
 
@@ -548,6 +607,8 @@ namespace tpublic
 		aStream->WriteUInts(m_realmBalanceIds);
 		aStream->WriteObjects(m_pointsOfInterest);
 		aStream->WriteOptionalObject(m_worldMap);
+		aStream->WriteOptionalObjectPointer(m_ambientLightMap);
+		aStream->WriteUIntToUIntTable<uint32_t, uint32_t>(m_zoneMusicSoundIds);
 	}
 
 	bool	
@@ -632,6 +693,10 @@ namespace tpublic
 		if (!aStream->ReadObjects(m_pointsOfInterest))
 			return false;
 		if (!aStream->ReadOptionalObject(m_worldMap))
+			return false;
+		if (!aStream->ReadOptionalObjectPointer(m_ambientLightMap))
+			return false;
+		if (!aStream->ReadUIntToUIntTable(m_zoneMusicSoundIds))
 			return false;
 
 		return true;
@@ -791,6 +856,13 @@ namespace tpublic
 			m_worldInfoMap->CopyFrom(aMapData->m_worldInfoMap.get());
 		}
 
+		if(aMapData->m_ambientLightMap)
+		{
+			assert(!m_ambientLightMap);
+
+			m_ambientLightMap = std::make_unique<AmbientLightMap>(*aMapData->m_ambientLightMap);
+		}
+
 		if(aMapData->m_mapCovers)
 		{
 			assert(!m_mapCovers);
@@ -820,6 +892,7 @@ namespace tpublic
 		m_staticPositionToolTips = aMapData->m_staticPositionToolTips;
 		m_pointsOfInterest = aMapData->m_pointsOfInterest;
 		m_worldMap = aMapData->m_worldMap;
+		m_zoneMusicSoundIds = aMapData->m_zoneMusicSoundIds;
 	}
 
 	uint32_t	
@@ -831,6 +904,17 @@ namespace tpublic
 			return m_tileMap[p.m_x + p.m_y * m_width];
 
 		return 0;
+	}
+
+	Image::RGBA
+	MapData::GetAmbientLight(
+		float					aX,
+		float					aY) const
+	{
+		if(m_ambientLightMap)
+			return m_ambientLightMap->Get(aX, aY);
+
+		return m_mapInfo.m_ambientLight.value_or(Image::RGBA(255, 255, 255, 255));
 	}
 
 	void		
@@ -887,6 +971,16 @@ namespace tpublic
 				return &t;
 		}
 		return NULL;
+	}
+
+	uint32_t
+	MapData::GetZoneMusicSoundId(
+		uint32_t				aZoneId) const
+	{
+		std::unordered_map<uint32_t, uint32_t>::const_iterator i = m_zoneMusicSoundIds.find(aZoneId);
+		if(i == m_zoneMusicSoundIds.end())
+			return 0;
+		return i->second;
 	}
 
 	void				
@@ -966,6 +1060,44 @@ namespace tpublic
 		}
 	}
 
+	uint32_t
+	MapData::GetClientSpawnEntityId(
+		const Manifest*			aManifest,
+		const EntitySpawn&		aEntitySpawn,
+		EntityState::Id*		aOutInitState)
+	{
+		// Server and client must agree on this, so only spawns that always spawn the same entity with nothing else deciding
+		uint32_t entityId = 0;
+		EntityState::Id initState = EntityState::ID_DEFAULT;
+
+		if(aEntitySpawn.m_entityId != 0)
+		{
+			entityId = aEntitySpawn.m_entityId;
+		}
+		else if(aEntitySpawn.m_mapEntitySpawnId != 0)
+		{
+			const Data::MapEntitySpawn* mapEntitySpawn = aManifest->GetById<Data::MapEntitySpawn>(aEntitySpawn.m_mapEntitySpawnId);
+			if(mapEntitySpawn->m_entities.size() != 1 || mapEntitySpawn->m_spawnTimer.m_onlyWhenTriggered || mapEntitySpawn->m_spawnTimer.m_despawnRequired)
+				return 0;
+
+			const Data::MapEntitySpawn::Entity* possibility = mapEntitySpawn->m_entities[0].get();
+			if(!possibility->m_spawnConditions.empty() || possibility->m_controlPointRequirement.has_value() || !possibility->m_zones.empty() ||
+				possibility->m_level.m_min != 0 || possibility->m_level.m_max != 0 || possibility->m_mustHaveTileFlags != 0 || possibility->m_mustNotHaveTileFlags != 0)
+				return 0;
+
+			entityId = possibility->m_entityId;
+			initState = possibility->m_initState;
+		}
+
+		if(entityId == 0 || !aManifest->GetById<Data::Entity>(entityId)->IsClientSpawn())
+			return 0;
+
+		if(aOutInitState != NULL)
+			*aOutInitState = initState;
+
+		return entityId;
+	}
+
 	//--------------------------------------------------------------------
 
 	void	
@@ -995,6 +1127,7 @@ namespace tpublic
 				else if(aNode->m_name == "source")
 				{
 					sourcePath = aNode->m_realPath + "/" + aNode->m_value;
+					layer->m_source = aNode->m_value;
 				}
 				else if (aNode->m_name == "offset" && aNode->GetArray()->m_children.size() == 2)
 				{

@@ -483,12 +483,22 @@ map_entity_spawn realm_of_fire_wizard_spawn_8: { spawn_timer: { only_when_trigge
 					
 					projectile: $particle_system
 					{
+						light: { color: [ 1 0.6 0.3 ] radius: 3 }
 						particle:
 						{
 							sprites: [ effect_firebolt_b ]
 							flags: [ attached no_rotation no_scaling face_target ]
 							count: 1		
 						}
+						
+						particle:
+						{
+							sprites: [ effect_flame_gradient_1 ] 
+							flags: [ blend_add ]
+							color_mod: [ 150 100 0 ]
+							alpha: 0.25
+							ribbon: { duration: 200 width: 0.15 }
+						}								
 					}									
 					
 					direct_effect damage:
@@ -523,6 +533,7 @@ map_entity_spawn realm_of_fire_wizard_spawn_8: { spawn_timer: { only_when_trigge
 
 					projectile: $particle_system
 					{
+						light: { color: [ 1 0.7 0.4 ] radius: 5 }
 						particle:
 						{
 							sprites: [ effect_fireball ]

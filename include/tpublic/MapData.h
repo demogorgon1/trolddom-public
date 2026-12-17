@@ -14,6 +14,7 @@
 namespace tpublic
 {
 
+	class AmbientLightMap;
 	class AutoDoodads;
 	class Manifest;
 	class MapPathData;
@@ -862,6 +863,9 @@ namespace tpublic
 								const MapData*					aMapData);
 		uint32_t			GetTile(
 								const Vec2&						aPosition) const;
+		Image::RGBA			GetAmbientLight(
+								float							aX,
+								float							aY) const;
 		void				WriteDebugTileMapPNG(
 								const Manifest*					aManifest,
 								const char*						aPath) const;
@@ -873,6 +877,8 @@ namespace tpublic
 								const Vec2&						aPosition) const;
 		const PlayerSpawn*	GetPlayerSpawn(
 								uint32_t						aMapPlayerSpawnId) const;
+		uint32_t			GetZoneMusicSoundId(
+								uint32_t						aZoneId) const;
 		void				GetWalkableFloodFillPositions(
 								const Vec2&						aPosition,
 								uint32_t						aMinSteps,
@@ -884,6 +890,12 @@ namespace tpublic
 								uint32_t						aMaxSteps,
 								std::function<bool(const Vec2&)> aCallback,
 								std::vector<Vec2>&				aOut) const;
+
+		// The entity a map entity spawn always spawns, if the client should spawn it itself instead of the server replicating it, otherwise zero
+		static uint32_t		GetClientSpawnEntityId(
+								const Manifest*					aManifest,
+								const EntitySpawn&				aEntitySpawn,
+								EntityState::Id*				aOutInitState = NULL);
 
 		inline bool
 		DoesTileBlockLineOfSight(
@@ -934,12 +946,14 @@ namespace tpublic
 		std::unique_ptr<MapPathData>				m_mapPathData;
 		std::unique_ptr<Generator>					m_generator;
 		std::unique_ptr<WorldInfoMap>				m_worldInfoMap;
+		std::unique_ptr<AmbientLightMap>			m_ambientLightMap;
 		std::unique_ptr<MapCovers>					m_mapCovers;
 		std::unique_ptr<MapRouteData>				m_mapRouteData;
 		std::unique_ptr<PVP>						m_pvp;
 		std::vector<uint32_t>						m_realmBalanceIds;
 		std::vector<PointOfInterest>				m_pointsOfInterest;
 		std::optional<WorldMap>						m_worldMap;
+		std::unordered_map<uint32_t, uint32_t>		m_zoneMusicSoundIds;	// From music pixels, for zones and sub zones without their own music
 		bool										m_built;
 	
 		typedef std::unordered_map<Vec2, std::string, Vec2::Hasher> StaticPositionToolTipTable;
@@ -989,6 +1003,7 @@ namespace tpublic
 			int32_t									m_width;
 			int32_t									m_height;
 			bool									m_cover;
+			std::string								m_source;
 			DataErrorHandling::DebugInfo			m_debugInfo;
 		};
 

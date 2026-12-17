@@ -35,6 +35,8 @@ map_palette .tiles: !DEFAULT_TILE_PALETTE{}
 
 map_palette .stuff:
 {
+	!DEFAULT_MAP_ENTITY_SPAWN_PALETTE{}
+
 	player_spawn .player_spawn: [ 0 0 255 ]
 	
 	portal .exit: [ 0 253 0 ]	
@@ -165,12 +167,14 @@ map_palette .cliffs:
 map durgan_urok:
 {
 	string: "Durgan Urok"
+	music: !ZONE_MUSIC{ _params: dungeon_deep _seed: 284 _palette: heroic_hall _mode: phrygian }
 	type: private
 	reset: manual
 	default_tile: rocks
 	default_player_spawn: .player_spawn
 	default_exit_portal: .exit
 	default_fishing_loot_table: fish
+	default_fishing_map_entity_spawn: fishing_monsters
 	view_attenuation: 0
 	view_attenuation_bias: 0
 	view_hidden_visibility: 45	

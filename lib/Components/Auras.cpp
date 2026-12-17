@@ -360,6 +360,7 @@ namespace tpublic::Components
 		const EntityInstance*						aTarget,
 		tpublic::AuraEffectBase::CombatEventType	aType,
 		CombatEvent::Id								aCombatEventId,
+		uint8_t										aCombatEventEffectFlags,
 		uint32_t									aAbilityId,
 		std::mt19937*								aRandom,
 		IEventQueue*								aEventQueue,
@@ -416,7 +417,7 @@ namespace tpublic::Components
 				// FIXME: might need an option to also need seq to match
 				const EntityInstance* auraSourceEntityInstance = aWorldView->WorldViewSingleEntityInstance(t.m_entry->m_sourceEntityInstance.m_entityInstanceId);
 
-				t.m_effect->OnCombatEvent(aManifest, t.m_entry->m_auraId, aType, aCombatEventId, aAbilityId, auraSourceEntityInstance, aSource, aTarget, aRandom, aEventQueue);
+				t.m_effect->OnCombatEvent(aManifest, t.m_entry->m_auraId, aType, aCombatEventId, aCombatEventEffectFlags, aAbilityId, auraSourceEntityInstance, aSource, aTarget, aRandom, aEventQueue);
 			}
 		}
 	}
@@ -438,7 +439,7 @@ namespace tpublic::Components
 			for (const std::unique_ptr<AuraEffectBase>& effect : entry->m_effects)
 			{
 				if(effect->CheckRequirements(aManifest, aWorldView, aSource, aTarget))
-					effect->OnDamageInput(aSource, aTarget, entry->m_sourceEntityInstance, aDamageType, aDamage, aCombatEventId, aEventQueue, aWorldView, aResourceChangeQueue);
+					effect->OnDamageInput(aManifest, aSource, aTarget, entry->m_sourceEntityInstance, aDamageType, aDamage, aCombatEventId, aEventQueue, aWorldView, aResourceChangeQueue);
 			}
 		}
 	}

@@ -1,8 +1,8 @@
 dialogue_screen .spirit_of_joonor_dialogue:
 {
-	text: 
-	[	
-		"Welcome."
+	text:
+	[
+		"Welcome, traveller."
 	]		
 	
 	options:

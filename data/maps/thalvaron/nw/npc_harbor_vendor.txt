@@ -8,8 +8,8 @@ dialogue_screen .harbor_vendor_vendor:
 
 dialogue_screen .harbor_vendor_dialogue:
 {
-	text: 
-	[	
+	text:
+	[
 		"Want to buy something?"
 	]		
 	

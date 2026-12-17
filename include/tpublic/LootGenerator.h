@@ -33,6 +33,7 @@ namespace tpublic
 							uint32_t									aLevel,
 							uint32_t									aCreatureTypeId,
 							bool										aElite,
+							uint8_t								aWorldFlags,
 							uint32_t									aPlayerWorldCharacterId,
 							Components::Lootable*						aLootable) const;
 		void			GenerateLootableItems(
@@ -42,6 +43,7 @@ namespace tpublic
 							uint32_t									aLevel,
 							uint32_t									aCreatureTypeId,
 							bool										aElite,
+							uint8_t								aWorldFlags,
 							const Data::LootTable*						aLootTable,
 							uint32_t									aPlayerWorldCharacterId,
 							Components::Lootable*						aLootable) const;
@@ -52,12 +54,16 @@ namespace tpublic
 							uint32_t									aLevel,
 							uint32_t									aCreatureTypeId,
 							bool										aElite,
+							uint8_t								aWorldFlags,
 							const Data::LootTable*						aLootTable,
 							ItemCallback								aItemCallback) const;			
 		void			QueryLootGroup(
 							uint32_t									aLootGroupId,
 							uint32_t									aLevel,
 							ItemCallback								aItemCallback) const;
+		bool			HasLootGroupItems(
+							uint32_t									aLootGroupId,
+							uint32_t									aLevel) const;
 
 		// Data access
 		const Manifest*	GetManifest() const { return m_manifest; }

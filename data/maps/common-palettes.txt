@@ -1,3 +1,14 @@
+!define DEFAULT_MAP_ENTITY_SPAWN_PALETTE
+{
+	entity_spawn wall_torch_south: [ 49 14 105 ]
+	entity_spawn wall_torch_east: [ 49 114 105 ]
+	entity_spawn wall_torch_west: [ 149 14 105 ]
+	entity_spawn brazier: [ 149 114 105 ]
+	entity_spawn brazier_green: [ 20 249 100 ]
+	entity_spawn brazier_blue: [ 120 249 100 ]
+	entity_spawn fill_light: [ 220 249 100 ]
+}
+
 !define DEFAULT_TILE_PALETTE
 {
 	tile water: [ 9 86 104 ]
@@ -137,7 +148,12 @@
 	tile fs_rocks_1: [ 243 31 120 ]
 	tile fs_rocks_2: [ 43 231 220 ]
 	tile fs_cave_entrance: [ 100 46 59 ]
-	
+	tile spines: [ 243 41 20 ]
+	tile brown_grass: [ 102 50 85 ]
+	tile red_grass: [ 120 25 45 ]
+	tile spines_2: [ 223 11 10 ]
+	tile spines_entrance: [ 97 144 178 ]
+	tile spines_2_entrance: [ 197 144 176 ]
 }
 
 !define DEFAULT_DOODAD_PALETTE
@@ -155,4 +171,10 @@
 	doodad wall_shield: [ 201 1 10 ]
 	doodad wall_painting: [ 20 201 10 ]
 	doodad bones: [ 100 100 141 ]
+	doodad spines_2x2: [ 244 24 81 ]
+	doodad fs_rock: [ 0 59 131 ]
+	doodad tent_large: [ 49 28 100 ]
+	doodad debris: [ 77 84 130 ]
+	doodad shipwreck: [ 38 129 114 ]
+	doodad mudhut: [ 38 229 114 ]
 }

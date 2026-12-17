@@ -44,9 +44,9 @@ namespace tpublic
 			return false;
 		if (!aReader->ReadInt(m_cash))
 			return false;
-		if (!aReader->ReadString(m_subject))
+		if (!aReader->ReadString(m_subject, MAX_SUBJECT_LENGTH))
 			return false;
-		if (!aReader->ReadString(m_body))
+		if (!aReader->ReadString(m_body, MAX_BODY_LENGTH))
 			return false;
 
 		if (formatVersion >= 2)

@@ -14,7 +14,7 @@ zone .altar_of_urt: { string: "Altar of Urt" preposition: "by the" }
 zone .satyr_altar: { string: "Satyr Altar" preposition: "at the" }
 zone .the_infernal_flow: { string: "The Infernal Flow" preposition: "around" }
 zone .voraghuls_landing: { string: "Voraghul's Landing" preposition: "at" }
-zone .throne_of_voraghul: { string: "Throne of Voraghul" no_map: true preposition: "at the"  }
+zone .throne_of_voraghul: { string: "Throne of Voraghul" no_map: true preposition: "at the" }
 zone .ruined_tower: { string: "Tower Ruins" preposition: "in the" }
 zone .magma_pass: { string: "Magma Pass" preposition: "at the" }
 zone .tower_of_urt: { string: "Tower of Urt" preposition: "in the" }
@@ -36,9 +36,11 @@ entity .throne_of_voraghul_portal:
 {
 	string: "Portal"	
 	systems: [ openable ]	
+	flags: [ immobile ]
 	components:
 	{
 		position: { }		
+		light_emitter<static>: { color: [ 1 0.6 0.2 ] radius: 4 }
 		sprite<static>: 
 		{ 
 			animations:
@@ -72,9 +74,11 @@ entity .throne_of_voraghul_return_portal:
 {
 	string: "Portal"	
 	systems: [ openable ]	
+	flags: [ immobile ]
 	components:
 	{
 		position: { }		
+		light_emitter<static>: { color: [ 1 0.6 0.2 ] radius: 4 }
 		sprite<static>: 
 		{ 
 			animations:
@@ -140,6 +144,8 @@ map_entity_spawn .welter: { entity .welter: { init_state: default } }
 
 map_palette .stuff:
 {
+	!DEFAULT_MAP_ENTITY_SPAWN_PALETTE{}
+	
 	entity_spawn spirit_stone: [ 0 0 0 ]	
 	entity_spawn fire: [ 255 122 0 ]	
 	entity_spawn default_chest: [ 40 143 66 ]		
@@ -301,10 +307,12 @@ map_palette .cliffs:
 map realm_of_fire:
 {
 	string: "Realm of Fire"
+	music: !ZONE_MUSIC{ _params: realm_fire _seed: 25 _palette: synth_dungeon _mode: harmonic_minor }
 	type: open_world
 	default_tile: black_rocks
 	default_player_spawn: .player_spawn
 	default_fishing_loot_table: fish_realm_of_fire
+	default_fishing_map_entity_spawn: fishing_monsters_lava_22
 	view_attenuation: 0
 	view_attenuation_bias: 0
 	view_hidden_visibility: 45	

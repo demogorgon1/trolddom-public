@@ -1,42 +1,8 @@
+# Obsolete, replaced by the shared "attack". Kept so old references (logs etc.) still resolve.
 ability sorcerer_attack:
 {
 	string: "Attack"
-	description: "Deals $damage$ damage to target."
-	flags: [ melee offensive attack target_other target_hostile can_be_dodged can_be_parried can_be_blocked can_miss use_weapon_icon extra_off_hand ]	
-	states: [ default in_combat ]
-	delay: 3
 	icon: icon_fist
-	
-	direct_effect damage:
-	{
-		flags: [ can_be_critical ]
-		damage_type: physical			
-		function: { expression: x x: weapon }															
-	}
-	
-	direct_effect modify_resource:
-	{
-		must_have_ability_modifier: charging_combat_1
-		resource: mana
-		target_self: true
-		function: { expression: a_mul_x a: 0.03 x: mana_base }
-	}
-	
-	direct_effect modify_resource:
-	{
-		must_have_ability_modifier: charging_combat_2
-		resource: mana
-		target_self: true
-		function: { expression: a_mul_x a: 0.06 x: mana_base }
-	}
-
-	direct_effect modify_resource:
-	{
-		must_have_ability_modifier: charging_combat_3
-		resource: mana
-		target_self: true
-		function: { expression: a_mul_x a: 0.09 x: mana_base }
-	}	
 }
 
 class sorcerer:
@@ -116,9 +82,64 @@ class sorcerer:
 			
 	color_1: [ 0 59 210 ] 
 	color_2: [ 0 10 64 ]
-	default_attack: sorcerer_attack
-	default_action_bar: [ sorcerer_attack firebolt !DEFAULT_ABILITIES{} ]
+	default_attack: attack
+	default_action_bar: [ attack firebolt !DEFAULT_ABILITIES{} ]
 	talent_trees: [ sorcerer_arcane sorcerer_elemental sorcerer_battle_mage ]
+
+	hybrid_talent_trees:
+	{
+		fighter_combat:   { string: "Spellblade" required_achievement: fighter_level_10 item_types: [ armor_mail ] level_progression: [ { level: 30 achievement: sorcerer_hybrid_fighter_combat_level_30 } ] }
+		priest_healing:   { string: "Sage" required_achievement: priest_level_10 level_progression: [ { level: 30 achievement: sorcerer_hybrid_priest_healing_level_30 } ] }
+		witch_demonology: { string: "Summoner" required_achievement: witch_level_10 level_progression: [ { level: 30 achievement: sorcerer_hybrid_witch_demonology_level_30 } ] }
+		paladin_guardian: { string: "Spellwarden" required_achievement: paladin_level_10 item_types: [ shield ] level_progression: [ { level: 30 achievement: sorcerer_hybrid_paladin_guardian_level_30 } ] }
+		priest_dragon:    { string: "Dragon Mage" required_achievement: priest_level_10 level_progression: [ { level: 30 achievement: sorcerer_hybrid_priest_dragon_level_30 } ] }
+		witch_necromancy: { string: "Necromancer" required_achievement: witch_level_10 level_progression: [ { level: 30 achievement: sorcerer_hybrid_witch_necromancy_level_30 } ] }
+	}
+
+	hybrid:
+	{
+		systems: [ mana_regen ]
+		stats_conversion:
+		{
+			wis_to_mana: [ 10 1 ]
+			spi_to_mana_regen_per_5_sec: [ 4 3 ]
+			wis_to_mag_crit: [ 1 25 ]
+			wis_to_spell_damage: [ 1 6 ]
+		}
+		level_progression:
+		[
+			{ level: 1 resource mana: { add_max: 60 } }
+			{ level: 2 resource mana: { add_max: 6 } }
+			{ level: 3 resource mana: { add_max: 6 } }
+			{ level: 4 resource mana: { add_max: 6 } }
+			{ level: 5 resource mana: { add_max: 6 } }
+			{ level: 6 resource mana: { add_max: 6 } }
+			{ level: 7 resource mana: { add_max: 6 } }
+			{ level: 8 resource mana: { add_max: 6 } }
+			{ level: 9 resource mana: { add_max: 6 } }
+			{ level: 10 resource mana: { add_max: 6 } }
+			{ level: 11 resource mana: { add_max: 6 } }
+			{ level: 12 resource mana: { add_max: 6 } }
+			{ level: 13 resource mana: { add_max: 6 } }
+			{ level: 14 resource mana: { add_max: 6 } }
+			{ level: 15 resource mana: { add_max: 6 } }
+			{ level: 16 resource mana: { add_max: 6 } }
+			{ level: 17 resource mana: { add_max: 6 } }
+			{ level: 18 resource mana: { add_max: 6 } }
+			{ level: 19 resource mana: { add_max: 6 } }
+			{ level: 20 resource mana: { add_max: 6 } }
+			{ level: 21 resource mana: { add_max: 6 } }
+			{ level: 22 resource mana: { add_max: 6 } }
+			{ level: 23 resource mana: { add_max: 6 } }
+			{ level: 24 resource mana: { add_max: 6 } }
+			{ level: 25 resource mana: { add_max: 6 } }
+			{ level: 26 resource mana: { add_max: 6 } }
+			{ level: 27 resource mana: { add_max: 6 } }
+			{ level: 28 resource mana: { add_max: 6 } }
+			{ level: 29 resource mana: { add_max: 6 } }
+			{ level: 30 resource mana: { add_max: 6 } }
+		]
+	}
 
 	item_types: [ armor_cloth weapon_1h_sword weapon_1h_knife weapon_2h_staff ]
 	
@@ -148,7 +169,7 @@ class sorcerer:
 
 	level_progression:
 	[
-		{ level: 1 unlock_abilities: [ sorcerer_attack firebolt !DEFAULT_ABILITIES{} ] stats: { dexterity: 2 strength: 2 wisdom: 6 constitution: 4 spirit: 6 } resource health: { add_max: 60 } resource mana: { add_max: 60 } add_unarmed_weapon_damage: [ 2 4 ] }		
+		{ level: 1 unlock_abilities: [ attack firebolt !DEFAULT_ABILITIES{} ] stats: { dexterity: 2 strength: 2 wisdom: 6 constitution: 4 spirit: 6 } resource health: { add_max: 60 } resource mana: { add_max: 60 } add_unarmed_weapon_damage: [ 2 4 ] }		
 		{ level: 2 unlock_abilities: [ ice_lance ] stats: { wisdom: 1 constitution: 1 } resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } }		
 		{ level: 3 unlock_abilities: [ power_shield ] stats: { dexterity: 1 strength: 1 spirit: 1 } resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } }		
 		{ level: 4 unlock_abilities: [ fireball ] stats: { wisdom: 1 constitution: 1 } resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } }		
@@ -178,6 +199,8 @@ class sorcerer:
 		{ level: 28 unlock_abilities: [ ] stats: { wisdom: 1 constitution: 1 } resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } }		
 		{ level: 29 unlock_abilities: [ ] stats: { dexterity: 1 strength: 1 spirit: 1 } resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } }		
 		{ level: 30 unlock_abilities: [ ] stats: { wisdom: 1 constitution: 1 } resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } achievement: sorcerer_level_30 }		
+		{ level: 31 unlock_abilities: [ ] stats: { dexterity: 1 strength: 1 spirit: 1 } resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } }		
+		{ level: 32 unlock_abilities: [ ] stats: { wisdom: 1 constitution: 1 } resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } }		
 	]
 	
 	gear_optimization default<{ weapon_dps_weight: 0.0 }>:
@@ -193,6 +216,8 @@ class sorcerer:
 		strength: 1.0
 		constitution: 0.25
 	}		
+
+	replace_ability sorcerer_attack: attack
 }
 
 ###############################################################################
@@ -206,6 +231,7 @@ achievement sorcerer_level_10:
 	points: 10 
 	icon: icon_sorcerer 
 	no_progress_values: true 
+	available_in_front_end: true
 }
 
 achievement sorcerer_level_20: 
@@ -230,6 +256,66 @@ achievement sorcerer_level_30:
 	root: sorcerer_level_10
 }
 
+achievement sorcerer_hybrid_fighter_combat_level_30: 
+{ 
+	category: hybrid_classes 
+	string: "Spellblade (Level 30)" 
+	description: "Reach level 30 as a Spellblade." 
+	points: 10 
+	icon: icon_fighter_combat 
+	no_progress_values: true 
+}
+
+achievement sorcerer_hybrid_priest_healing_level_30: 
+{ 
+	category: hybrid_classes 
+	string: "Sage (Level 30)" 
+	description: "Reach level 30 as a Sage." 
+	points: 10 
+	icon: icon_star_1 
+	no_progress_values: true 
+}
+
+achievement sorcerer_hybrid_witch_demonology_level_30: 
+{ 
+	category: hybrid_classes 
+	string: "Summoner (Level 30)" 
+	description: "Reach level 30 as a Summoner." 
+	points: 10 
+	icon: icon_fear 
+	no_progress_values: true 
+}
+
+achievement sorcerer_hybrid_paladin_guardian_level_30: 
+{ 
+	category: hybrid_classes 
+	string: "Spellwarden (Level 30)" 
+	description: "Reach level 30 as a Spellwarden." 
+	points: 10 
+	icon: icon_guardian 
+	no_progress_values: true 
+}
+
+achievement sorcerer_hybrid_priest_dragon_level_30: 
+{ 
+	category: hybrid_classes 
+	string: "Dragon Mage (Level 30)" 
+	description: "Reach level 30 as a Dragon Mage." 
+	points: 10 
+	icon: icon_dragon 
+	no_progress_values: true 
+}
+
+achievement sorcerer_hybrid_witch_necromancy_level_30: 
+{ 
+	category: hybrid_classes 
+	string: "Necromancer (Level 30)" 
+	description: "Reach level 30 as a Necromancer." 
+	points: 10 
+	icon: icon_skull_1 
+	no_progress_values: true 
+}
+
 ###############################################################################
 # Rotations
 
@@ -243,7 +329,7 @@ ability_list sorcerer_ranged:
 	{
 	}
 
-	ability sorcerer_attack:
+	ability attack:
 	{
 	}
 }
@@ -258,7 +344,7 @@ ability_list sorcerer_melee:
 	{
 	}
 
-	ability sorcerer_attack:
+	ability attack:
 	{
 	}
 }

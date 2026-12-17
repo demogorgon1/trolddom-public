@@ -36,6 +36,7 @@
 #include "JSONManifest.h"
 #include "MapImageOutput.h"
 #include "PostProcessAbilities.h"
+#include "PostProcessClasses.h"
 #include "PostProcessDoodads.h"
 #include "PostProcessEntities.h"
 #include "PostProcessItems.h"
@@ -46,6 +47,7 @@
 #include "PostProcessWorldMaps.h"
 #include "SoundDataBuilder.h"
 #include "SpriteSheetBuilder.h"
+#include "StructureSheetBuilder.h"
 
 namespace tpublic
 {
@@ -99,6 +101,7 @@ namespace tpublic
 					bool						IsEnd() const override					 { assert(false); return false; }
 					size_t						Read(void*, size_t) override			 { assert(false); return 0; }
 					size_t						Peek(void*, size_t) const override		 { assert(false); return 0; }
+					size_t						GetRemainingSize() const override		 { assert(false); return 0; }
 					const AuraEffectFactory*	GetAuraEffectFactory() const override	 { return m_sourceContext->m_auraEffectFactory.get(); }
 					const ComponentManager*		GetComponentManager() const override	 { return m_sourceContext->m_componentManager.get(); }
 					const DirectEffectFactory*	GetDirectEffectFactory() const override  { return m_sourceContext->m_directEffectFactory.get(); }
@@ -167,9 +170,33 @@ namespace tpublic
 		nwork::ThreadPool threadPool(&workQueue);
 
 		SpriteSheetBuilder spriteSheetBuilder(1024);
+		StructureSheetBuilder structureSheetBuilder;
 		std::vector<std::unique_ptr<GenerationJob>> generationJobs;
 
 		m_sourceContext.m_persistentIdTable->Load(aPersistentIdTablePath);
+
+		if(!m_basePath.empty())
+		{
+			// Data from the base manifest counts as defined, so new data can reference it
+			DataErrorHandling::DebugInfo baseDebugInfo;
+			baseDebugInfo.m_file = m_basePath + "/manifest.bin";
+
+			for (uint8_t i = 1; i < (uint8_t)DataType::NUM_IDS; i++)
+			{
+				DataType::Id dataType = (DataType::Id)i;
+
+				m_manifest->m_containers[i]->ForEachBase([&](
+					const DataBase* aBase)
+				{
+					if(aBase->m_base && !aBase->m_name.empty())
+					{
+						uint32_t id = m_sourceContext.m_persistentIdTable->GetId(baseDebugInfo, dataType, aBase->m_name.c_str(), true);
+						TP_CHECK(id == aBase->m_id, "Base %s '%s' has id %u, but %u in the persistent id table. Use the persistent id table the base was built with.", DataType::IdToString(dataType), aBase->m_name.c_str(), aBase->m_id, id);
+					}
+					return true;
+				});
+			}
+		}
 
 		// Read source
 		m_parser.GetRoot()->ForEachChild([&](
@@ -183,7 +210,7 @@ namespace tpublic
 
 			try
 			{
-				_ProcessNode(&spriteSheetBuilder, &generationJobs, aNode);
+				_ProcessNode(&spriteSheetBuilder, &structureSheetBuilder, &generationJobs, aNode);
 			}
 			catch(BuildError& e)
 			{
@@ -203,7 +230,27 @@ namespace tpublic
 
 		// Validate/prune persistent ids and build map data
 		{
-			spriteSheetBuilder.ExportPreliminaryManifestData(m_sourceContext.m_persistentIdTable.get(), m_manifest);			
+			spriteSheetBuilder.ExportPreliminaryManifestData(m_sourceContext.m_persistentIdTable.get(), m_manifest);
+
+			// Structures from structure sheets become map segments (palettes are defined now)
+			{
+				DataErrorHandling::ScopedErrorCallback scopedErrorCallback([&](
+					const char* aString)
+				{
+					throw BuildError{ aString };
+				});
+
+				try
+				{
+					structureSheetBuilder.ExportManifestData(m_sourceContext.m_persistentIdTable.get(), m_manifest);
+				}
+				catch(BuildError& e)
+				{
+					_OnBuildError(e);
+				}
+			}			
+
+			PostProcessItems::DefineVariantIds(m_manifest, m_sourceContext.m_persistentIdTable.get());
 
 			bool validateOnly = !m_basePath.empty();
 
@@ -296,6 +343,7 @@ namespace tpublic
 			PostProcessEntities::Run(m_manifest);
 			PostProcessWordGenerators::Run(m_manifest);
 			PostProcessAbilities::Run(m_manifest);
+			PostProcessClasses::Run(m_manifest);
 			PostProcessSprites::Run(m_manifest);
 			PostProcessItems::Run(m_manifest, m_sourceContext.m_persistentIdTable.get());
 			PostProcessDoodads::Run(m_manifest);
@@ -542,6 +590,7 @@ namespace tpublic
 	void	
 	Compiler::_ProcessNode(
 		SpriteSheetBuilder*								aSpriteSheetBuilder,
+		StructureSheetBuilder*							aStructureSheetBuilder,
 		std::vector<std::unique_ptr<GenerationJob>>*	aGenerationJobs,
 		const SourceNode*								aNode)
 	{
@@ -597,6 +646,10 @@ namespace tpublic
 		{
 			aSpriteSheetBuilder->AddSprites(aNode);
 		}
+		else if (aNode->m_name == "structure_sheets")
+		{
+			aStructureSheetBuilder->AddStructureSheet(aNode);
+		}
 		else if (aNode->m_name == "word_list")
 		{
 			WordList::Data::FromSource(aNode, &m_manifest->m_wordList);
@@ -622,7 +675,7 @@ namespace tpublic
 			aNode->ForEachChild([&](
 				const SourceNode* aChild)
 			{
-				_ProcessNode(aSpriteSheetBuilder, aGenerationJobs, aChild);
+				_ProcessNode(aSpriteSheetBuilder, aStructureSheetBuilder, aGenerationJobs, aChild);
 			});
 		}
 		else

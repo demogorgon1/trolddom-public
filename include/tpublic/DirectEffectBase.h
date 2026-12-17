@@ -54,6 +54,7 @@ namespace tpublic
 			CombatEvent::Id		m_updatedEventId = CombatEvent::INVALID_ID;
 			bool				m_generateImmediateCombatLogEvent = false;
 			bool				m_despawnSource = false;
+			uint8_t				m_combatEventEffectFlags = 0;	// CombatEventEffect::Flag
 		};
 
 		bool

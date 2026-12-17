@@ -102,7 +102,7 @@ quest .flimlock_1:
 	
 	completion:
 	[
-		"Thank you."
+		"Thank you. These are wonderfully murky."
 	]
 	
 	level: 27
@@ -261,9 +261,11 @@ entity thalvaron_flimlock_3_portal:
 	
 	systems: [ openable ]
 	
+	flags: [ immobile ]
 	components:
 	{
 		position: { }		
+		light_emitter<static>: { color: [ 0.3 0.45 1 ] radius: 4 }
 		sprite<static>: 
 		{ 
 			animations:
@@ -298,9 +300,11 @@ entity thalvaron_flimlock_3_portal_return:
 	
 	systems: [ openable ]
 	
+	flags: [ immobile ]
 	components:
 	{
 		position: { }		
+		light_emitter<static>: { color: [ 0.3 0.45 1 ] radius: 4 }
 		sprite<static>: 
 		{ 
 			animations:
@@ -469,7 +473,7 @@ quest .flimlock_4:
 
 	progress:
 	[
-		"Can't find it? Follow your nose."
+		"Can't find it? Follow your nose. It's in a cave somewhere in the Devouring Shroud."
 	]
 	
 	completion:

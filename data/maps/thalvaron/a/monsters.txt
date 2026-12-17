@@ -1,0 +1,624 @@
+npc_behavior_state .wandering_short:
+{
+	on_route<thalvaron_default_patrol>: thalvaron_default_patrol
+	behavior: wandering
+	max_range: 1
+}
+
+npc_behavior_state .wandering_long:
+{
+	on_route<thalvaron_default_patrol>: thalvaron_default_patrol
+	behavior: wandering
+	max_range: 3
+}
+
+npc_behavior_state .passive:
+{
+	on_route<thalvaron_default_patrol>: thalvaron_default_patrol
+	behavior: do_nothing
+}
+
+##########################################################################################
+# Ashira
+
+map_entity_spawn thalvaron_ashira_boar: { entity thalvaron_ashira_boar: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+
+# Boars
+{
+
+	${
+		_faction: monsters
+		_creature_type: beast
+		_default_behavior_state: .wandering_short
+		_loot_table: default_boar
+	}
+
+	entity thalvaron_ashira_boar: !NPC { _string: "Blood Boar" _sprite: boar_3 _sprite_dead: boar_3_dead _level: 30 }
+}
+
+##########################################################################################
+# Ashira outer slopes
+
+map_entity_spawn thalvaron_ashira_lizard: { entity thalvaron_ashira_lizard: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+
+map_entity_spawn thalvaron_ashira_scorpion:
+{
+	entity thalvaron_ashira_scorpion_a: { }
+	spawn_timer: !NPC_RESPAWN_NORMAL{}
+}
+
+map_entity_spawn thalvaron_ashira_lion: { entity thalvaron_ashira_lion: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+map_entity_spawn thalvaron_ashira_harpy: { entity thalvaron_ashira_harpy: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+
+# Rust lizards
+{
+	loot_table .ashira_lizard:
+	{
+		slots:
+		[
+			{ possibility: { loot_group: .old_grimble_1_quest_item requirement self<must_have_active_quest>: .old_grimble_1 } }
+			!WORLD_DROPS {}
+			!WORLD_DROPS_LIZARDS {}
+		]
+	}
+
+	${
+		_faction: monsters
+		_creature_type: beast
+		_default_behavior_state: .wandering_short
+		_loot_table: .ashira_lizard
+		_level: 29
+		_weapon_damage: 0.8
+		_resource_health: 0.7
+	}
+
+	entity thalvaron_ashira_lizard: !NPC { _string: "Rust Lizard" _sprite: lizard_3 _sprite_dead: lizard_3_dead }
+}
+
+# Thornback scorpions
+{
+	${
+		_faction: monsters
+		_creature_type: beast
+		_default_behavior_state: .wandering_long
+		_loot_table: default_beast
+		_level: 29
+		_abilities: [ { id: npc_poison_bite } { id: npc_attack } ]
+	}
+
+	entity thalvaron_ashira_scorpion_a: !NPC { _string: "Thornback Scorpion" _sprite: scorpion_2 _sprite_dead: scorpion_2_dead }
+}
+
+# Crag lions
+{
+	${
+		_faction: monsters
+		_creature_type: beast
+		_default_behavior_state: .wandering_long
+		_loot_table: default_lion
+		_level: 30
+		_weapon_damage: 1.3
+		_resource_health: 1.3
+		_abilities: [ { id: npc_charge } { id: npc_attack } ]
+	}
+
+	entity thalvaron_ashira_lion: !NPC { _string: "Crag Lion" _sprite: lion_1 _sprite_dead: lion_1_dead }
+}
+
+# Ridge harpies
+{
+	loot_table .ashira_harpy:
+	{
+		slots:
+		[
+			{
+				possibility: { weight: 1 }
+				possibility: { weight: 1 loot_group: .old_grimble_2_quest_item requirement self<must_have_active_quest>: .old_grimble_2 }
+			}
+			!WORLD_DROPS {}
+			!WORLD_DROPS_BIRDS {}
+		]
+	}
+
+	${
+		_faction: monsters
+		_creature_type: humanoid
+		_default_behavior_state: .wandering_short
+		_loot_table: .ashira_harpy
+		_level: 30
+		_abilities: [ { id: npc_trap } { id: npc_attack } ]
+	}
+
+	entity thalvaron_ashira_harpy: !NPC { _string: "Ridge Harpy" _sprite: harpy_2 _sprite_dead: harpy_2_dead }
+}
+
+##########################################################################################
+# Ashira brambles: the red and brown thickets
+
+map_entity_spawn thalvaron_ashira_stalker: { entity thalvaron_ashira_stalker: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+map_entity_spawn thalvaron_ashira_spider: { entity thalvaron_ashira_spider: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+map_entity_spawn thalvaron_ashira_golem: { entity thalvaron_ashira_golem: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+
+# Bramble stalkers
+{
+	${
+		_faction: monsters
+		_creature_type: beast
+		_default_behavior_state: .passive
+		_loot_table: default_beast
+		_level: 30
+		_weapon_damage: 1.2
+		_abilities: [ { id: npc_rend } { id: npc_attack } ]
+	}
+
+	entity thalvaron_ashira_stalker: !NPC { _string: "Bramble Stalker" _sprite: stalker_6 _sprite_dead: stalker_6_dead }
+}
+
+# Briar spiders
+{
+	${
+		_faction: monsters
+		_creature_type: beast
+		_default_behavior_state: .wandering_short
+		_loot_table: default_spider
+		_level: 30
+		_abilities: [ { id: npc_web } { id: npc_poison_bite } { id: npc_attack } ]
+	}
+
+	entity thalvaron_ashira_spider: !NPC { _string: "Briar Spider" _sprite: spider_2 _sprite_dead: spider_2_dead }
+}
+
+# Redstone golems
+{
+	loot_table .ashira_golem:
+	{
+		slots:
+		[
+			{
+				possibility: { weight: 2 }
+				possibility:
+				{
+					weight: 1
+					loot_group: .old_grimble_3_quest_item
+					requirement self<must_have_active_quest>: .old_grimble_3
+					requirement self<must_not_have_item>: .old_grimble_3_quest_item
+				}
+			}
+			!WORLD_DROPS {}
+			!WORLD_DROPS_EARTH_ELEMENTALS {}
+		]
+	}
+
+	${
+		_faction: monsters
+		_creature_type: elemental
+		_default_behavior_state: .passive
+		_loot_table: .ashira_golem
+		_level: 30
+		_weapon_damage: 1.5
+		_resource_health: 1.5
+		_immune_to_stun: true
+		_abilities: [ { id: npc_sunder } { id: npc_attack } ]
+	}
+
+	entity thalvaron_ashira_golem: !NPC { _string: "Redstone Golem" _sprite: golem_4 _sprite_dead: golem_4_dead }
+}
+
+# Thornbound golems in the dense thickets of northern Ashira (Mathew Larsen's quest in Valoris)
+map_entity_spawn thalvaron_ashira_thornbound_golem: { entity thalvaron_ashira_thornbound_golem: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+
+{
+	loot_table .ashira_thornbound_golem:
+	{
+		slots:
+		[
+			{
+				possibility: { weight: 2 }
+				possibility:
+				{
+					weight: 1
+					loot_group: __maps_thalvaron_nw_mathew_larsen_3_quest_item
+					requirement self<must_have_active_quest>: __maps_thalvaron_nw_mathew_larsen_3
+					requirement self<must_not_have_item>: __maps_thalvaron_nw_mathew_larsen_3_quest_item
+				}
+			}
+			!WORLD_DROPS {}
+			!WORLD_DROPS_EARTH_ELEMENTALS {}
+		]
+	}
+
+	${
+		_faction: monsters
+		_creature_type: elemental
+		_default_behavior_state: .passive
+		_loot_table: .ashira_thornbound_golem
+		_level: 31
+		_weapon_damage: 1.5
+		_resource_health: 1.5
+		_immune_to_stun: true
+		_abilities: [ { id: npc_sunder } { id: npc_attack } ]
+	}
+
+	entity thalvaron_ashira_thornbound_golem: !NPC { _string: "Thornbound Golem" _sprite: golem_4 _sprite_dead: golem_4_dead }
+}
+##########################################################################################
+# Ashiran peaks
+
+map_entity_spawn thalvaron_ashira_troll: { entity thalvaron_ashira_troll: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+map_entity_spawn thalvaron_ashira_owlbear: { entity thalvaron_ashira_owlbear: {} spawn_timer: !NPC_RESPAWN_RARE{} }
+
+# Trolls living in the caves
+{
+	${
+		_faction: monsters
+		_creature_type: humanoid
+		_default_behavior_state: .wandering_short
+		_loot_table: default_humanoid
+		_level: 30
+		_weapon_damage: 1.3
+		_resource_health: 1.4
+		_abilities: [ { id: npc_strike } { id: npc_attack } ]
+	}
+
+	entity thalvaron_ashira_troll: !NPC { _string: "Ashiran Troll" _sprite: troll_2 _sprite_dead: troll_2_dead }
+}
+
+# Bramblehide
+{
+	loot_table .ashira_owlbear:
+	{
+		slots:
+		[
+			{ possibility: { loot_group: emblem_of_triumph loot_cooldown: $loot_cooldown { seconds: !EMBLEM_OF_TRIUMPH_LOOT_COOLDOWN_SECONDS{}
+		          map_message thalvaron: "Bramblehide will not drop Emblem of Triumph for {}." } } }
+
+			!WORLD_DROPS_RARE {}
+			!WORLD_DROPS {}
+		]
+	}
+
+	${
+		_faction: monsters
+		_creature_type: beast
+		_default_behavior_state: .wandering_long
+		_loot_table: .ashira_owlbear
+		_elite: true
+		_level: 30
+		_weapon_damage: 1.4
+		_resource_health: 4
+		_immune_to_stun: true
+		_max_leash_distance: 20
+		_abilities: [ { id: npc_charge_rend } { id: npc_rend } { id: npc_attack } ]
+	}
+
+	entity thalvaron_ashira_owlbear: !NPC { _string: "Bramblehide" _sprite: owlbear_3 _sprite_dead: owlbear_3_dead }
+}
+
+##########################################################################################
+# Ashira corrupted depths
+
+map_entity_spawn thalvaron_ashira_tainted_wildlife:
+{
+	entity thalvaron_ashira_tainted_boar: { }
+	entity thalvaron_ashira_tainted_wolf: { }
+	spawn_timer: !NPC_RESPAWN_NORMAL{}
+}
+
+map_entity_spawn thalvaron_ashira_tainted_bear: { entity thalvaron_ashira_tainted_bear: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+map_entity_spawn thalvaron_ashira_hollow_stalker: { entity thalvaron_ashira_hollow_stalker: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+map_entity_spawn thalvaron_ashira_shattered_golem: { entity thalvaron_ashira_shattered_golem: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+
+# Tainted wildlife
+{
+	${
+		_faction: monsters
+		_creature_type: beast
+		_default_behavior_state: .wandering_short
+		_level: 30
+	}
+
+	entity thalvaron_ashira_tainted_boar: !NPC { _string: "Tainted Boar" _sprite: infected_boar_1 _sprite_dead: infected_boar_1_dead _loot_table: default_boar _abilities: [ { id: npc_charge } { id: npc_attack } ] }
+	entity thalvaron_ashira_tainted_wolf: !NPC { _string: "Tainted Wolf" _sprite: infected_wolf_1 _sprite_dead: infected_wolf_1_dead _loot_table: default_wolf _abilities: [ { id: npc_rend } { id: npc_attack } ] }
+	entity thalvaron_ashira_tainted_bear: !NPC { _string: "Tainted Bear" _sprite: infected_bear_1 _sprite_dead: infected_bear_1_dead _loot_table: default_bear _weapon_damage: 1.3 _resource_health: 1.5 _abilities: [ { id: npc_sunder } { id: npc_attack } ] }
+}
+
+# Hollow stalkers
+{
+	${
+		_faction: monsters
+		_creature_type: undead
+		_default_behavior_state: .passive
+		_loot_table: default_beast
+		_level: 30
+		_weapon_damage: 1.2
+		_abilities: [ { id: npc_drain_life } { id: npc_attack } ]
+	}
+
+	entity thalvaron_ashira_hollow_stalker: !NPC { _string: "Hollow Stalker" _sprite: stalker_7 _sprite_dead: stalker_7_dead }
+}
+
+# Shattered golems
+{
+	${
+		_faction: monsters
+		_creature_type: elemental
+		_default_behavior_state: .passive
+		_loot_table: default_earth_elemental
+		_level: 30
+		_weapon_damage: 1.5
+		_resource_health: 1.5
+		_immune_to_stun: true
+		_abilities: [ { id: npc_curse } { id: npc_attack } ]
+	}
+
+	entity thalvaron_ashira_shattered_golem: !NPC { _string: "Shattered Golem" _sprite: golem_5 _sprite_dead: golem_5_dead }
+}
+
+##########################################################################################
+# Ruins of the City of Ashira
+
+map_entity_spawn thalvaron_ashira_shade:
+{
+	entity thalvaron_ashira_shade_a: { }
+	entity thalvaron_ashira_shade_b: { }
+	spawn_timer: !NPC_RESPAWN_NORMAL{}
+}
+
+# Shades of the dead city
+{
+	${
+		_faction: monsters
+		_creature_type: undead
+		_default_behavior_state: .wandering_short
+		_loot_table: default_ghost
+		_level: 30
+	}
+
+	entity thalvaron_ashira_shade_a: !NPC { _string: "Shade of Ashira" _sprite: ghost_3 _sprite_dead: ghost_3_dead _abilities: [ { id: npc_curse } { id: npc_attack } ] }
+	entity thalvaron_ashira_shade_b: !NPC { _string: "Fallen Warden" _sprite: ghost_5 _sprite_dead: ghost_5_dead _weapon_damage: 1.2 _abilities: [ { id: npc_strike } { id: npc_attack } ] }
+}
+
+##########################################################################################
+# Corrupted highlands: the Hollow Covenant
+
+map_entity_spawn thalvaron_ashira_hollow_covenant:
+{
+	entity thalvaron_ashira_hollow_zealot: { }
+	entity thalvaron_ashira_hollow_ritualist: { }
+	spawn_timer: !NPC_RESPAWN_NORMAL{}
+}
+
+map_entity_spawn thalvaron_ashira_hollow_devotee: { entity thalvaron_ashira_hollow_devotee: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+map_entity_spawn thalvaron_ashira_ulgoroth: { entity thalvaron_ashira_ulgoroth: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+
+# Cultists
+{
+	loot_table .ashira_hollow_covenant:
+	{
+		slots:
+		[
+			{
+				possibility: { weight: 3 }
+				possibility: 
+				{ 
+					weight: 1 
+					loot_group: .saelith_ravenleaf_3_quest_item 
+					requirement self<must_have_active_quest>: .saelith_ravenleaf_3 
+					requirement self<must_not_have_item>: .saelith_ravenleaf_3_quest_item
+				}
+			}
+			!WORLD_DROPS {}
+			!WORLD_DROPS_CLOTH {}
+		]
+	}
+
+	${
+		_faction: monsters
+		_creature_type: humanoid
+		_default_behavior_state: .wandering_short
+		_loot_table: .ashira_hollow_covenant
+		_level: 31
+	}
+
+	entity thalvaron_ashira_hollow_zealot: !NPC { _string: "Hollow Zealot" _sprite: cultist_2 _sprite_dead: cultist_2_dead _weapon_damage: 1.1 _abilities: [ { id: npc_strike } { id: npc_attack } ] }
+	entity thalvaron_ashira_hollow_ritualist: !NPC { _string: "Hollow Ritualist" _sprite: cultist_1 _sprite_dead: cultist_1_dead _resource_health: 0.85 _abilities: [ { id: npc_drain_life } { id: npc_curse } { id: npc_attack } ] }
+}
+
+# The Maw: elite cultists guarding Ulgoroth
+{
+	${
+		_faction: monsters
+		_creature_type: humanoid
+		_default_behavior_state: .passive
+		_loot_table: .ashira_hollow_covenant
+		_elite: true
+		_level: 31
+		_resource_health: 1.2
+	}
+
+	entity thalvaron_ashira_hollow_devotee: !NPC { _string: "Hollow Devotee" _sprite: rebel_8 _sprite_dead: rebel_8_dead _abilities: [ { id: npc_heal target: low_health_friend_or_self } { id: npc_drain_life } { id: npc_attack } ] }
+}
+
+# Ulgoroth
+{
+	loot_table .ashira_ulgoroth:
+	{
+		slots:
+		[
+			!WORLD_DROPS {}
+		]
+	}
+
+	${
+		_faction: monsters
+		_creature_type: demon
+		_default_behavior_state: .passive
+		_loot_table: .ashira_ulgoroth
+		_elite: true
+		_level: 31
+		_weapon_damage: 1.4
+		_resource_health: 4.5
+		_immune_to_stun: true
+		_immune_to_immobilize: true
+		_immune_to_slow: true
+		_max_leash_distance: 20
+
+		_abilities:
+		[
+			{
+				id: $ability
+				{
+					string: "Hollow Pulse"
+					cooldowns: [ global ]
+					cooldown: $cooldown { duration: 150 }
+					flags: [ spell target_self target_aoe target_aoe_hostile always_in_line_of_sight always_in_range ]
+					states: [ default in_combat ]
+					icon: icon_pain_and_suffering
+					cast_time: 25
+					delay: 3
+					aoe_radius: 4
+					aoe_cap: 10
+					aoe_requirement target<must_not_be_in_state>: { id: dead }
+					source_particle_system: npc_arcane_explosion
+
+					direct_effect damage:
+					{
+						flags: [ is_magical ]
+						damage_type: unholy
+						function: { expression: a a: 260 }
+						spread: !DEFAULT_SPREAD{}
+					}
+				}
+			}
+
+			{ id: npc_curse_stacking }
+			{ id: npc_drain_life }
+			{ id: npc_attack }
+		]
+	}
+
+	entity thalvaron_ashira_ulgoroth: !NPC { _string: "Ulgoroth, the Hollow Hunger" _sprite: tentacle_monster_3 _sprite_dead: tentacle_monster_3_dead }
+}
+
+##########################################################################################
+# Lim'Drok
+
+map_entity_spawn thalvaron_ashira_limdrok: { entity thalvaron_ashira_limdrok: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+
+{
+	loot_table .ashira_limdrok:
+	{
+		slots:
+		[
+			!WORLD_DROPS_RARE {}
+			!WORLD_DROPS {}
+			!WORLD_DROPS_SKELETONS {}
+			!WORLD_DROPS_CLOTH {}
+		]
+	}
+
+	${
+		_faction: monsters
+		_creature_type: undead
+		_default_behavior_state: .passive
+		_loot_table: .ashira_limdrok
+		_level: 31
+		_resource_health: 3
+		_immune_to_stun: true
+		_max_leash_distance: 20
+		_abilities:
+		[
+			{ id: npc_curse_stacking }
+			{ id: npc_drain_life }
+			{ id: npc_frostbolt_no_cooldown }
+		]
+	}
+
+	entity thalvaron_ashira_limdrok: !NPC { _string: "Lim'Drok" _sprite: skeleton_caster_6 _sprite_dead: skeleton_caster_6_dead }
+}
+
+##########################################################################################
+# Rustvein Caverns
+
+map_entity_spawn thalvaron_ashira_rust_ooze: { entity thalvaron_ashira_rust_ooze: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+map_entity_spawn thalvaron_ashira_tunnel_ghoul: { entity thalvaron_ashira_tunnel_ghoul: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+map_entity_spawn thalvaron_ashira_gristlejaw: { entity thalvaron_ashira_gristlejaw: {} spawn_timer: !NPC_RESPAWN_NORMAL{} }
+
+# Rust oozes: they eat metal, so Dorrik's ore ends up inside them
+{
+	loot_table .ashira_rust_ooze:
+	{
+		slots:
+		[
+			{
+				possibility: { weight: 1 }
+				possibility: { weight: 2 loot_group: .dorrik_ironvein_1_quest_item requirement self<must_have_active_quest>: .dorrik_ironvein_1 }
+			}
+			!WORLD_DROPS {}
+			!WORLD_DROPS_OOZES {}
+		]
+	}
+
+	${
+		_faction: monsters
+		_creature_type: elemental
+		_default_behavior_state: .wandering_short
+		_loot_table: .ashira_rust_ooze
+		_level: 31
+		_resource_health: 1.2
+		_abilities: [ { id: npc_acid_spit } { id: npc_attack } ]
+	}
+
+	entity thalvaron_ashira_rust_ooze: !NPC { _string: "Rust Ooze" _sprite: ooze_3 _sprite_dead: ooze_3_dead }
+}
+
+# Tunnel ghouls
+{
+	loot_table .ashira_tunnel_ghoul:
+	{
+		slots:
+		[
+			!WORLD_DROPS {}
+			!WORLD_DROPS_ZOMBIES {}
+		]
+	}
+
+	${
+		_faction: monsters
+		_creature_type: undead
+		_default_behavior_state: .wandering_short
+		_loot_table: .ashira_tunnel_ghoul
+		_level: 31
+		_weapon_damage: 1.2
+		_abilities: [ { id: npc_rend } { id: npc_attack } ]
+	}
+
+	entity thalvaron_ashira_tunnel_ghoul: !NPC { _string: "Tunnel Ghoul" _sprite: ghoul_2 _sprite_dead: ghoul_2_dead }
+}
+
+# Gristlejaw
+{
+	loot_table .ashira_gristlejaw:
+	{
+		slots:
+		[
+			!WORLD_DROPS {}
+			!WORLD_DROPS_ZOMBIES {}
+		]
+	}
+
+	${
+		_faction: monsters
+		_creature_type: undead
+		_default_behavior_state: .passive
+		_loot_table: .ashira_gristlejaw
+		_level: 31
+		_weapon_damage: 1.4
+		_resource_health: 3
+		_immune_to_stun: true
+		_max_leash_distance: 20
+		_abilities: [ { id: npc_mortal_strike_non_instant } { id: npc_rend } { id: npc_attack } ]
+	}
+
+	entity thalvaron_ashira_gristlejaw: !NPC { _string: "Gristlejaw" _sprite: ghoul_1 _sprite_dead: ghoul_1_dead }
+}

@@ -11,7 +11,7 @@ namespace tpublic
 	class SpriteInfo
 	{
 	public:
-		enum Flag : uint16_t
+		enum Flag : uint32_t
 		{
 			FLAG_TILE_WALKABLE				= 0x0001,
 			FLAG_TILE_BLOCK_LINE_OF_SIGHT	= 0x0002,
@@ -26,7 +26,16 @@ namespace tpublic
 			FLAG_STANDALONE					= 0x0400,
 			FLAG_CENTERED					= 0x0800,
 			FLAG_DOUBLED					= 0x1000,
-			FLAG_AUTOGLOW					= 0x2000
+			FLAG_AUTOGLOW					= 0x2000,
+			FLAG_TILE_FACE					= 0x4000,	// Hard south facing surface (wall face), lit by what reaches the ground in front of it
+			FLAG_TILE_WINDOW_OUTSIDE		= 0x8000,	// Window seen from outside (in a front wall), daylight comes in through it into the tile north of it
+			FLAG_TILE_WINDOW_INTERIOR		= 0x10000,	// Window seen from inside (in a back wall), daylight comes in through it into the tile south of it
+
+			// What a tile is when used as cover (on a map's cover layer), for the music. Every tile that's used as cover
+			// should have one: "trolddomutil cover_tiles" lists those that don't.
+			FLAG_TILE_COVER_HOUSE			= 0x20000,	// Roof
+			FLAG_TILE_COVER_CAVE			= 0x40000,	// Rock
+			FLAG_TILE_COVER_FOREST			= 0x80000	// Canopy
 		};
 
 		struct NamedAnchor
@@ -93,7 +102,7 @@ namespace tpublic
 			Rarity::Id				m_maxRarity = Rarity::INVALID_ID;
 		};
 
-		static inline uint16_t 
+		static inline uint32_t 
 		StringToFlag(			
 			const char*		aString)
 		{
@@ -125,18 +134,30 @@ namespace tpublic
 				return FLAG_DOUBLED;
 			if (strcmp(aString, "autoglow") == 0)
 				return FLAG_AUTOGLOW;
+			if (strcmp(aString, "tile_face") == 0)
+				return FLAG_TILE_FACE;
+			if (strcmp(aString, "tile_window_outside") == 0)
+				return FLAG_TILE_WINDOW_OUTSIDE;
+			if (strcmp(aString, "tile_window_interior") == 0)
+				return FLAG_TILE_WINDOW_INTERIOR;
+			if (strcmp(aString, "tile_cover_house") == 0)
+				return FLAG_TILE_COVER_HOUSE;
+			if (strcmp(aString, "tile_cover_cave") == 0)
+				return FLAG_TILE_COVER_CAVE;
+			if (strcmp(aString, "tile_cover_forest") == 0)
+				return FLAG_TILE_COVER_FOREST;
 			return 0;
 		}
 
-		static inline uint16_t
+		static inline uint32_t
 		SourceToFlags(
 			const SourceNode*	aSource)
 		{
-			uint16_t flags = 0;
+			uint32_t flags = 0;
 			aSource->GetArray()->ForEachChild([&flags](
 				const SourceNode* aChild)
 			{
-				uint16_t flag = StringToFlag(aChild->GetIdentifier());
+				uint32_t flag = StringToFlag(aChild->GetIdentifier());
 				TP_VERIFY(flag != 0, aChild->m_debugInfo, "'%s' is not a valid sprite flag.", aChild->GetIdentifier());
 				flags |= flag;
 			});
@@ -286,7 +307,7 @@ namespace tpublic
 		}
 
 		// Public data
-		uint16_t					m_flags = 0;
+		uint32_t					m_flags = 0;
 		uint32_t					m_tileLayer = 0;
 		std::vector<uint32_t>		m_borders;
 		Vec2						m_origin;

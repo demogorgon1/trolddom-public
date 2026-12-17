@@ -1,22 +1,8 @@
+# Obsolete, replaced by the shared "attack". Kept so old references (logs etc.) still resolve.
 ability paladin_attack:
 {
 	string: "Attack"
-	description: "Deals $damage$ damage to target."
-	flags: [ melee offensive attack target_other target_hostile can_be_dodged can_be_parried can_be_blocked can_miss use_weapon_icon extra_off_hand ]	
-	states: [ default in_combat ]
-	delay: 3
 	icon: icon_fist
-	
-	direct_effect damage:
-	{
-		flags: [ can_be_critical ]
-		damage_type: physical			
-		function: { expression: x x: weapon }		
-		aura_conditional_critical_chance_bonus<paladin_holy_assault>: 100
-		resolve_cancel_aura: paladin_holy_assault
-	}
-	
-	direct_effect apply_aura: !PALADIN_AVENGER_APPLY_INTERVENTION_OF_WRATH_DEBUFF{}	
 }
 
 aura_group paladin_oaths: { }
@@ -106,9 +92,78 @@ class paladin:
 
 	color_1: [ 160 190 0 ] 
 	color_2: [ 85 100 0 ]
-	default_attack: paladin_attack
-	default_action_bar: [ paladin_attack reckoning !DEFAULT_ABILITIES{} ]
+	default_attack: attack
+	default_action_bar: [ attack reckoning !DEFAULT_ABILITIES{} ]
 	talent_trees: [ paladin_avenger paladin_guardian paladin_healer ]
+
+	hybrid_talent_trees:
+	{
+		fighter_combat:
+		{
+			string: "Templar"
+			required_achievement: fighter_level_10
+			level_progression: [ { level: 30 achievement: paladin_hybrid_fighter_combat_level_30 } ]
+			passive_aura paladin_templar_holy_strike: { }
+		}
+
+		priest_condemnation: { string: "Zealot" required_achievement: priest_level_10 level_progression: [ { level: 30 achievement: paladin_hybrid_priest_condemnation_level_30 } ] }
+		sorcerer_elemental:  { string: "Stormcaller" required_achievement: sorcerer_level_10 level_progression: [ { level: 30 achievement: paladin_hybrid_sorcerer_elemental_level_30 } ] }
+		sorcerer_battle_mage:
+		{
+			string: "Runeknight"
+			required_achievement: sorcerer_level_10
+			level_progression: [ { level: 30 achievement: paladin_hybrid_sorcerer_battle_mage_level_30 } ]
+			passive_aura paladin_runeknight_runic_restraint: { }
+		}
+
+		witch_malice: { string: "Oathbreaker" required_achievement: witch_level_10 level_progression: [ { level: 30 achievement: paladin_hybrid_witch_malice_level_30 } ] }
+	}
+
+	hybrid:
+	{
+		systems: [ mana_regen ]
+		stats_conversion:
+		{
+			wis_to_mana: [ 10 1 ]
+			spi_to_mana_regen_per_5_sec: [ 3 2 ]
+			wis_to_mag_crit: [ 1 25 ]
+			wis_to_spell_damage: [ 1 6 ]
+			wis_to_healing: [ 1 6 ]
+		}
+		level_progression:
+		[
+			{ level: 1 resource mana: { add_max: 60 } }
+			{ level: 2 resource mana: { add_max: 6 } }
+			{ level: 3 resource mana: { add_max: 6 } }
+			{ level: 4 resource mana: { add_max: 6 } }
+			{ level: 5 resource mana: { add_max: 6 } }
+			{ level: 6 resource mana: { add_max: 6 } }
+			{ level: 7 resource mana: { add_max: 6 } }
+			{ level: 8 resource mana: { add_max: 6 } }
+			{ level: 9 resource mana: { add_max: 6 } }
+			{ level: 10 resource mana: { add_max: 6 } }
+			{ level: 11 resource mana: { add_max: 6 } }
+			{ level: 12 resource mana: { add_max: 6 } }
+			{ level: 13 resource mana: { add_max: 6 } }
+			{ level: 14 resource mana: { add_max: 6 } }
+			{ level: 15 resource mana: { add_max: 6 } }
+			{ level: 16 resource mana: { add_max: 6 } }
+			{ level: 17 resource mana: { add_max: 6 } }
+			{ level: 18 resource mana: { add_max: 6 } }
+			{ level: 19 resource mana: { add_max: 6 } }
+			{ level: 20 resource mana: { add_max: 6 } }
+			{ level: 21 resource mana: { add_max: 6 } }
+			{ level: 22 resource mana: { add_max: 6 } }
+			{ level: 23 resource mana: { add_max: 6 } }
+			{ level: 24 resource mana: { add_max: 6 } }
+			{ level: 25 resource mana: { add_max: 6 } }
+			{ level: 26 resource mana: { add_max: 6 } }
+			{ level: 27 resource mana: { add_max: 6 } }
+			{ level: 28 resource mana: { add_max: 6 } }
+			{ level: 29 resource mana: { add_max: 6 } }
+			{ level: 30 resource mana: { add_max: 6 } }
+		]
+	}
 	
 	item_types: [ armor_cloth armor_mail armor_plate weapon_1h_sword weapon_1h_mace weapon_1h_axe weapon_2h_sword weapon_2h_mace weapon_2h_axe shield weapon_2h_staff ]
 
@@ -143,7 +198,7 @@ class paladin:
 
 	level_progression:
 	[
-		{ level: 1 unlock_abilities: [ paladin_attack reckoning !DEFAULT_ABILITIES{} ] stats: { dexterity: 3 strength: 4 wisdom: 7 constitution: 4 spirit: 10 } resource health: { add_max: 60 } resource mana: { add_max: 60 } add_unarmed_weapon_damage: [ 2 4 ] }		
+		{ level: 1 unlock_abilities: [ attack reckoning !DEFAULT_ABILITIES{} ] stats: { dexterity: 3 strength: 4 wisdom: 7 constitution: 4 spirit: 10 } resource health: { add_max: 60 } resource mana: { add_max: 60 } add_unarmed_weapon_damage: [ 2 4 ] }		
 		{ level: 2 unlock_abilities: [ flash_heal ]	stats: { wisdom: 1 constitution: 1 } resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } }		
 		{ level: 3 unlock_abilities: [ judgement ] stats: { dexterity: 1 strength: 1 spirit: 1 } resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } } 
 		{ level: 4 unlock_abilities: [ divine_smite ] stats: { wisdom: 1 constitution: 1 } resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } }						
@@ -172,7 +227,8 @@ class paladin:
 		{ level: 27 unlock_abilities: [	] stats: { dexterity: 1 strength: 1 spirit: 1 }	resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } }				
 		{ level: 28 unlock_abilities: [ ] stats: { wisdom: 1 constitution: 1 } resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } }				
 		{ level: 29 unlock_abilities: [	] stats: { dexterity: 1 strength: 1 spirit: 1 }	resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } }				
-		{ level: 30 unlock_abilities: [ ] stats: { wisdom: 1 constitution: 1 } resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } achievement: paladin_level_30 }				
+		{ level: 30 unlock_abilities: [ ] stats: { wisdom: 1 constitution: 1 } resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } achievement: paladin_level_30 }		{ level: 31 unlock_abilities: [	] stats: { dexterity: 1 strength: 1 spirit: 1 }	resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } }				
+		{ level: 32 unlock_abilities: [ ] stats: { wisdom: 1 constitution: 1 } resource health: { add_max: !HEALTH_PER_LEVEL{} } resource mana: { add_max: 6 } }				
 	]
 	
 	gear_optimization default<{ weapon_dps_weight: 1.0 }>:
@@ -196,7 +252,7 @@ class paladin:
 		constitution: 2
 	}
 	
-	replace_ability attack: paladin_attack
+	replace_ability paladin_attack: attack
 }
 
 ###############################################################################
@@ -210,6 +266,7 @@ achievement paladin_level_10:
 	points: 10 
 	icon: icon_paladin
 	no_progress_values: true 
+	available_in_front_end: true
 }
 
 achievement paladin_level_20: 
@@ -234,6 +291,93 @@ achievement paladin_level_30:
 	root: paladin_level_10
 }
 
+achievement paladin_hybrid_fighter_combat_level_30: 
+{ 
+	category: hybrid_classes 
+	string: "Templar (Level 30)" 
+	description: "Reach level 30 as a Templar." 
+	points: 10 
+	icon: icon_fighter_combat 
+	no_progress_values: true 
+}
+
+achievement paladin_hybrid_priest_condemnation_level_30: 
+{ 
+	category: hybrid_classes 
+	string: "Zealot (Level 30)" 
+	description: "Reach level 30 as a Zealot." 
+	points: 10 
+	icon: icon_condemnation 
+	no_progress_values: true 
+}
+
+achievement paladin_hybrid_sorcerer_elemental_level_30: 
+{ 
+	category: hybrid_classes 
+	string: "Stormcaller (Level 30)" 
+	description: "Reach level 30 as a Stormcaller." 
+	points: 10 
+	icon: icon_elemental 
+	no_progress_values: true 
+}
+
+achievement paladin_hybrid_sorcerer_battle_mage_level_30: 
+{ 
+	category: hybrid_classes 
+	string: "Runeknight (Level 30)" 
+	description: "Reach level 30 as a Runeknight." 
+	points: 10 
+	icon: icon_battle_mage 
+	no_progress_values: true 
+}
+
+achievement paladin_hybrid_witch_malice_level_30: 
+{ 
+	category: hybrid_classes 
+	string: "Oathbreaker (Level 30)" 
+	description: "Reach level 30 as an Oathbreaker." 
+	points: 10 
+	icon: icon_malice
+	no_progress_values: true
+}
+
+###############################################################################
+# Hybrid passive auras (for balancing hybrids, given in 'hybrid_talent_trees')
+
+aura paladin_templar_holy_strike:
+{
+	string: "Holy Strike"
+	description: "30% increased damage from Strike against undead creatures."
+	icon: icon_strike
+	type: hidden
+	flags: [ persist_in_death ]
+	hybrid_passive: true
+
+	aura_effect damage_output_modifier:
+	{
+		requirement target<must_be_creature_type>: undead
+		multiplier: 1.3
+		type_mask: [ all ]
+		apply_to_abilities: [ strike ]
+	}
+}
+
+aura paladin_runeknight_runic_restraint:
+{
+	string: "Runic Restraint"
+	description: "Overpower increases your Strength by 50% instead of 100%."
+	icon: icon_agility
+	type: hidden
+	flags: [ persist_in_death ]
+	hybrid_passive: true
+	ability_modifiers: [ runic_restraint ]
+}
+
+ability_modifier runic_restraint:
+{
+	description: "Overpower increases your Strength by 50% instead of 100%."
+}
+
 ###############################################################################
 # Rotations
 
@@ -248,7 +392,7 @@ ability_list paladin_avenger:
 	{
 	}
 	
-	ability paladin_attack:
+	ability attack:
 	{
 	}
 }

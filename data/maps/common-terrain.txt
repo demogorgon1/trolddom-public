@@ -148,7 +148,7 @@ terrain lava:
 terrain coast_volcanic:
 {
 	tile<dark_rocky_dirt>: { threshold<temperature>: { less_than: 64 } }
-	tile<molten_rock>: { }
+	tile<molten_rock_2>: { }
 	
 	walkable: true
 	
@@ -169,7 +169,7 @@ terrain flat_volcanic:
 
 terrain black_rocks:
 {
-	tile<black_rocks>: { }
+	tile<black_rocks>: { cave_entrance: black_rocks_cave_entrance }
 
 	mutation_chance: 10
 	mutation<1>: flat_volcanic
@@ -178,4 +178,46 @@ terrain black_rocks:
 	connect_conversion: flat_volcanic
 					
 	debug_color: [ 32 32 32 ]
+}
+
+terrain infernal_lava:
+{
+	tile<lava_b>: { }
+
+	mutation_chance: 5
+	mutation<1>: infernal_flat
+
+	border<coast_volcanic>: [ infernal_flat coast_volcanic ]
+
+	connect_cost: 32
+	connect_conversion: coast_volcanic
+
+	debug_color: [ 64 64 0 ]
+}
+
+terrain infernal_flat:
+{
+	tile<dark_rocky_dirt>: { }
+
+	mutation_chance: 35
+	mutation<1>: infernal_spines
+
+	walkable: true
+
+	debug_color: [ 90 90 90 ]
+}
+
+terrain infernal_spines:
+{
+	tile<spines_2>: { cave_entrance: spines_2_entrance }
+
+	mutation_chance: 10
+	mutation<1>: infernal_flat
+
+	grows_into<80>: infernal_flat
+
+	connect_cost: 1
+	connect_conversion: infernal_flat
+
+	debug_color: [ 160 40 0 ]
 }

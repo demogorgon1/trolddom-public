@@ -94,6 +94,8 @@ ability npc_strike:
 
 particle_system npc_firebolt:
 {
+	light: { color: [ 1 0.6 0.3 ] radius: 3 }
+
 	particle:
 	{
 		sprites: [ effect_firebolt_b ]
@@ -101,6 +103,15 @@ particle_system npc_firebolt:
 		scale: 0.4
 		count: 1
 	}
+	
+	particle:
+	{
+		sprites: [ effect_flame_gradient_1 ] 
+		flags: [ blend_add ]
+		color_mod: [ 150 100 0 ]
+		alpha: 0.25
+		ribbon: { duration: 200 width: 0.15 }
+	}									
 }
 
 ability npc_firebolt:
@@ -146,6 +157,7 @@ ability npc_fireball:
 
 	projectile: $particle_system
 	{
+		light: { color: [ 1 0.7 0.4 ] radius: 5 }
 		particle:
 		{
 			sprites: [ effect_fireball ]
@@ -219,6 +231,7 @@ ability npc_fireball_2:
 
 	projectile: $particle_system
 	{
+		light: { color: [ 1 0.7 0.4 ] radius: 5 }
 		particle:
 		{
 			sprites: [ effect_fireball ]
@@ -287,6 +300,7 @@ ability npc_frostbolt:
 
 	projectile: $particle_system 
 	{
+		light: { color: [ 0.4 0.7 1 ] radius: 3 }
 		particle:
 		{
 			sprites: [ effect_frostbolt ]
@@ -294,6 +308,15 @@ ability npc_frostbolt:
 			scale: 0.4
 			count: 1
 		}
+		
+		particle:
+		{
+			sprites: [ effect_flame_gradient_1 ] 
+			flags: [ blend_add ]
+			color_mod: [ 0 0 150 ]
+			alpha: 0.25
+			ribbon: { duration: 200 width: 0.15 }
+		}										
 	}
 	
 	direct_effect damage:
@@ -319,6 +342,70 @@ ability npc_frostbolt:
 	}
 }
 
+ability npc_frostbolt_stacking:
+{
+	string: "Frostbolt"
+	range: 8
+	cast_time: 20
+	cooldowns: [ global spell_frost_lockout ]
+	cooldown: $cooldown { duration: 70 }
+	flags: [ spell offensive target_other target_hostile can_miss interruptable ]
+	states: [ in_combat ]
+	icon: icon_ice_lance
+	speed: 6
+	resource_cost mana: 8
+
+	projectile: $particle_system 
+	{
+		light: { color: [ 0.4 0.7 1 ] radius: 3 }
+		particle:
+		{
+			sprites: [ effect_frostbolt ]
+			flags: [ attached no_rotation face_target ]
+			scale: 0.4
+			count: 1
+		}
+		
+		particle:
+		{
+			sprites: [ effect_flame_gradient_1 ] 
+			flags: [ blend_add ]
+			color_mod: [ 0 0 150 ]
+			alpha: 0.25
+			ribbon: { duration: 200 width: 0.15 }
+		}										
+	}
+	
+	direct_effect damage:
+	{
+		flags: [ can_be_critical is_magical ]
+		damage_type: frost
+		function: { expression: a a: [ [ 1 12 ] [ 10 35 ] [ 20 70 ] [ 30 140 ] ] elite_multiplier: 1.7 heroic_multiplier: 2 }
+		spread: !DEFAULT_SPREAD{}						
+	}
+		
+	direct_effect apply_aura:
+	{
+		aura: $aura
+		{
+			string: "Frozen"
+			description: "Taking increased frost damage."
+			icon: icon_freeze_for_all
+			type: debuff
+			duration: 600
+			flags: [ unique magic ]			
+			aura_effect damage_input_modifier: 
+			{
+				type_mask: [ frost ]
+				multiplier: 1.50
+			}
+			max_stack: 10
+			flags: [ effects_as_charges ]			
+		}
+	}
+	
+}
+
 ability npc_frostbolt_2:
 {
 	string: "Frostbolt"
@@ -334,6 +421,7 @@ ability npc_frostbolt_2:
 
 	projectile: $particle_system 
 	{
+		light: { color: [ 0.4 0.7 1 ] radius: 3 }
 		particle:
 		{
 			sprites: [ effect_frostbolt ]
@@ -341,6 +429,15 @@ ability npc_frostbolt_2:
 			scale: 0.4
 			count: 1
 		}
+		
+		particle:
+		{
+			sprites: [ effect_flame_gradient_1 ] 
+			flags: [ blend_add ]
+			color_mod: [ 0 0 150 ]
+			alpha: 0.25
+			ribbon: { duration: 200 width: 0.15 }
+		}			
 	}
 	
 	direct_effect damage:
@@ -380,6 +477,7 @@ ability npc_frostbolt_no_cooldown:
 
 	projectile: $particle_system 
 	{
+		light: { color: [ 0.4 0.7 1 ] radius: 3 }
 		particle:
 		{
 			sprites: [ effect_frostbolt ]
@@ -590,6 +688,7 @@ ability npc_rend:
 
 particle_system npc_shoot:
 {
+	projectile_arc: 1
 	particle:
 	{
 		sprites: [ effect_arrow ]
@@ -707,6 +806,7 @@ aura npc_acid_spit:
 
 particle_system npc_acid_spit:
 {
+	light: { color: [ 0.4 1 0.4 ] radius: 3 }
 	particle:
 	{
 		sprites: [ effect_witch_bolt ]
@@ -740,7 +840,77 @@ ability npc_acid_spit:
 		flags: [ can_be_critical ]
 		damage_type: physical
 		function: { expression: a_mul_x x: weapon a: 0.6 }
-	}	
+	}
+}
+
+cooldown npc_grenade:
+{
+	duration: 40
+}
+
+particle_system npc_grenade_projectile:
+{
+	projectile_arc: 2
+	particle:
+	{
+		sprites: [ effect_rock ]
+		flags: [ attached no_rotation no_scaling ]
+		count: 1
+	}
+}
+
+particle_system npc_grenade_explosion:
+{
+	particle:
+	{
+		sprites: [ effect_expl_2_0 effect_expl_2_1 effect_expl_2_2 effect_expl_2_3 effect_expl_2_4 effect_expl_2_5 ]
+		sprite_interval: 110
+		flags: [ attached no_loop ]
+		duration: 660
+		count: 1
+		scale: 2
+		alpha: 1
+		fade_out: 80
+	}
+
+	particle:
+	{
+		sprites: [ effect_frag_0 effect_frag_1 effect_frag_2 ]
+		sprite_interval: 50
+		flags: [ attached no_loop ]
+		duration: 180
+		count: 1
+		scale: 2.2
+		alpha: 1
+	}
+}
+
+# Thrown at where the target was when casting began (target_aoe without target_self)
+ability npc_grenade:
+{
+	string: "Grenade"
+	range: 8
+	min_range: 3
+	cast_time: 20
+	cooldowns: [ global npc_grenade ]
+	flags: [ offensive target_aoe target_aoe_hostile ]
+	states: [ in_combat ]
+	icon: icon_grenade_1
+	speed: 6
+	aoe_radius: 2
+	aoe_cap: 6
+	aoe_requirement target<must_not_be_in_state>: { id: dead }
+	projectile: npc_grenade_projectile
+	target_particle_system: npc_grenade_explosion
+	sound_effects: { resolve: [ explosion_1 explosion_2 ] }
+
+	direct_effect damage:
+	{
+		flags: [ can_be_critical ]
+		damage_type: physical
+		function: { expression: a a: [ [ 1 25 ] [ 10 75 ] [ 20 150 ] [ 30 300 ] ] elite_multiplier: 1.7 heroic_multiplier: 2 }
+		spread: !DEFAULT_SPREAD{}
+	}
 }
 
 ability npc_trap:
@@ -890,6 +1060,7 @@ ability npc_chain_lightning:
 
 particle_system npc_chain_lightning:
 {
+	light: { color: [ 1 0.6 0.9 ] radius: 3 }
 	particle:
 	{
 		sprites: [ effect_pink_lightning_0 effect_pink_lightning_1 effect_pink_lightning_2 ]
@@ -1038,6 +1209,7 @@ entity npc_fire_attack_fire:
 	{
 		position: { }		
 		owner: { }
+		light_emitter<static>: { color: [ 1 0.6 0.3 ] radius: 3 merge_distance: 1.5 }
 		environment: 
 		{
 			tick_interval: 15
@@ -1430,6 +1602,7 @@ ability npc_poison_bolt:
 	target_particle_system: green_spell_hit
 	projectile: $particle_system
 	{
+		light: { color: [ 0.4 1 0.4 ] radius: 3 }
 		particle:
 		{
 			sprites: [ effect_witch_bolt ]
@@ -1612,6 +1785,7 @@ ability npc_drain_life:
 	target_particle_system: green_spell_hit
 	projectile: $particle_system
 	{
+		light: { color: [ 0.4 1 0.4 ] radius: 3 }
 		particle:
 		{
 			sprites: [ effect_witch_bolt ]

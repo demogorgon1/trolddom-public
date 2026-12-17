@@ -256,6 +256,7 @@ namespace tpublic
 									std::function<void(ToolTipMultiplier&)>		/*aCallback*/) const { }
 		virtual float			GetResourceCostMultiplier() const { return 1.0f; }
 		virtual void			OnDamageInput(
+									const Manifest*								/*aManifest*/,
 									const EntityInstance*						/*aSource*/,
 									const EntityInstance*						/*aTarget*/,
 									const SourceEntityInstance&					/*aAuraSource*/,
@@ -271,6 +272,7 @@ namespace tpublic
 									uint32_t									/*aAuraId*/,
 									CombatEventType								/*aType*/,
 									CombatEvent::Id								/*aCombatEventId*/,
+									uint8_t										/*aCombatEventEffectFlags*/,
 									uint32_t									/*aAbilityId*/,
 									const EntityInstance*						/*aAuraSourceEntityInstance*/,
 									const EntityInstance*						/*aSourceEntityInstance*/,
