@@ -13,6 +13,8 @@ namespace tpublic
 	public:
 		struct Entry
 		{
+			static const size_t MAX_ABILITIES = 16384;	// There are thousands of generated recipes
+
 			void
 			ToStream(
 				IWriter*		aWriter) const
@@ -33,7 +35,7 @@ namespace tpublic
 					return false;
 				if (!aReader->ReadUInt(m_skill))
 					return false;
-				if (!aReader->ReadUInts(m_abilityIds))
+				if (!aReader->ReadUInts(m_abilityIds, MAX_ABILITIES))
 					return false;
 				return true;
 			}

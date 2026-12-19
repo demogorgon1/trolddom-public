@@ -15,6 +15,7 @@ namespace tpublic
 	public:		
 		static constexpr uint8_t STORAGE_FORMAT_VERSION = 1;
 		static const uint32_t MAX_FIELD_ID = 64;
+		static const size_t MAX_UINT32_ARRAY_SIZE = 16384;	// E.g. available abilities: players can learn thousands of generated profession recipes
 
 		enum Flag : uint8_t
 		{

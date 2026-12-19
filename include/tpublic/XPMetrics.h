@@ -152,6 +152,10 @@ namespace tpublic
 				{
 					m_maxLevel = aChild->GetUInt32();
 				}
+				else if (aChild->m_name == "heroic_level")
+				{
+					m_heroicLevel = aChild->GetUInt32();
+				}
 				else
 				{
 					TP_VERIFY(false, aChild->m_debugInfo, "'%s' is not a valid item.", aChild->m_name.c_str());
@@ -173,6 +177,7 @@ namespace tpublic
 			aStream->WriteUInt(m_maxLevel);
 			aStream->WriteUInt(m_maxLevelDemo);
 			aStream->WriteUInt(m_maxLevelUnrestricted);
+			aStream->WriteUInt(m_heroicLevel);
 			aStream->WriteUInt(m_eliteKillAdjustment);
 			aStream->WriteUInt(m_eliteQuestAdjustment);
 			m_minLevelDiffColor.ToStream(aStream);
@@ -216,6 +221,8 @@ namespace tpublic
 			if (!aStream->ReadUInt(m_maxLevelDemo))
 				return false;
 			if (!aStream->ReadUInt(m_maxLevelUnrestricted))
+				return false;
+			if (!aStream->ReadUInt(m_heroicLevel))
 				return false;
 			if (!aStream->ReadUInt(m_eliteKillAdjustment))
 				return false;
@@ -311,6 +318,12 @@ namespace tpublic
 			return i->second;
 		}
 
+		uint32_t
+		GetHeroicLevel() const
+		{
+			return m_heroicLevel != 0 ? m_heroicLevel : m_maxLevel;
+		}
+
 		void
 		GetLevelDiffColor(
 			int32_t				aLevelDiff,
@@ -381,6 +394,7 @@ namespace tpublic
 		uint32_t									m_maxLevel = 0;
 		uint32_t									m_maxLevelDemo = 0;
 		uint32_t									m_maxLevelUnrestricted = 0;
+		uint32_t									m_heroicLevel = 0;			// Level of heroic mode monsters and loot (0 = max level)
 		std::vector<uint32_t>						m_xpToLevel;
 		std::vector<uint32_t>						m_xpFromKill;
 		std::vector<uint32_t>						m_xpFromQuest;

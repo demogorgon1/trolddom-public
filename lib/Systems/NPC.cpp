@@ -127,7 +127,7 @@ namespace tpublic::Systems
 
 			if (GetData()->m_heroic)
 			{
-				uint32_t newHeroicLevel = GetManifest()->m_xpMetrics->m_maxLevel;
+				uint32_t newHeroicLevel = GetManifest()->m_xpMetrics->GetHeroicLevel();
 				if(combatPublic->m_level < newHeroicLevel)
 					combatPublic->m_level = newHeroicLevel;
 

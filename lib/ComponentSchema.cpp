@@ -931,7 +931,7 @@ namespace tpublic
 		case TYPE_UINT32_ARRAY:
 			{
 				std::vector<uint32_t>* t = (std::vector<uint32_t>*)&(((const uint8_t*)aObject)[offset]);
-				if(!aReader->ReadUInts(*t))
+				if(!aReader->ReadUInts(*t, MAX_UINT32_ARRAY_SIZE))
 					return false;
 			}
 			break;

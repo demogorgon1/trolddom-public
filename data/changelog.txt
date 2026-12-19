@@ -2,6 +2,18 @@ changelog:
 {
 
 	#######################################################################################
+	heading: "v1.1.2"
+
+	text: "Issues Fixed:"
+	
+	list:
+	[
+		{ text: "Heroic dungeons are level 30 again, so enemies drop loot like before." }		
+		{ text: "Heroic dungeons can be entered at level 30." }		
+		{ text: "Fixed client crash when logging in with a character that knows a very large number of profession recipes." }		
+	]
+
+	#######################################################################################
 	heading: "v1.1.1"
 
 	text: "Issues Fixed:"
