@@ -43,7 +43,8 @@ namespace tpublic
 			m_manifest->GetContainer<Data::Item>()->ForEach([&](
 				const Data::Item* aItem)
 			{
-				if(aItem->m_requiredLevel <= aMaxLevel && 
+				if(aItem->m_requiredLevel <= aMaxLevel &&
+					aItem->m_itemLevel <= aMaxLevel &&	// Quest rewards have no required level, only an item level
 					aItem->m_rarity <= aMaxRarity && 
 					(aItem->m_flags & aFlags) == aFlags && 
 					(aItem->m_itemType == ItemType::ID_MISCELLANEOUS || aItem->m_itemType == ItemType::ID_JEWELRY || aItem->m_itemType == ItemType::ID_TRINKET || aClass->CanUseItemType(aItem->m_itemType)) &&
