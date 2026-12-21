@@ -572,6 +572,13 @@ namespace tpublic
 		uint32_t width = aSprite->m_image.GetWidth();
 		uint32_t height = aSprite->m_image.GetHeight();
 
+		// Leave a 1 pixel gap around sprites that share a sheet. The client fills it with copies of the sprite's edge pixels,
+		// so a sprite drawn stretched can't pick up pixels from its neighbors at its edges. Standalone sprites have a sheet
+		// of their own and no gap.
+		uint32_t padding = (aSprite->m_info.m_flags & SpriteInfo::FLAG_STANDALONE) == 0 ? 1 : 0;
+		width += padding * 2;
+		height += padding * 2;
+
 		Sheet* insertSheet = NULL;
 		size_t emptySpaceIndex = 0;
 		uint32_t emptySpaceSize = 0;
@@ -622,8 +629,8 @@ namespace tpublic
 			Sheet::EmptySpace& emptySpace = insertSheet->m_emptySpaces[emptySpaceIndex];
 
 			aSprite->m_sheetIndex = insertSheet->m_index;
-			aSprite->m_sheetOffsetX = emptySpace.m_x;
-			aSprite->m_sheetOffsetY = emptySpace.m_y;
+			aSprite->m_sheetOffsetX = emptySpace.m_x + padding;
+			aSprite->m_sheetOffsetY = emptySpace.m_y + padding;
 
 			if(emptySpace.m_width == width && emptySpace.m_height > height)
 			{
