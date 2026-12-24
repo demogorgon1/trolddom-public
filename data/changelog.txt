@@ -2,6 +2,19 @@ changelog:
 {
 
 	#######################################################################################
+	heading: "v1.1.3"
+
+	text: "Issues Fixed:"
+	
+	list:
+	[
+		{ text: "Hit chance and haste on items now works like intended." }		
+		{ text: "Attack haste now also affects bows and crossbows." }		
+		{ text: "Effects that reduce attack or casting speed now slow by the full amount." }		
+		{ text: "Assassin's Girdle now has attack haste." }		
+	]
+
+	#######################################################################################
 	heading: "v1.1.2"
 
 	text: "Issues Fixed:"

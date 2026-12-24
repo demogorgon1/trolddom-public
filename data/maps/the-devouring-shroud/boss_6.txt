@@ -84,7 +84,7 @@ loot_table .boss_6:
 		_icon: icon_belt_2
 		_dexterity: 1
 		_hit: 1
-		_haste: 1
+		_attack_haste: 1
 		_budget_bias: -20
 		_type: armor_cloth
 	}	
